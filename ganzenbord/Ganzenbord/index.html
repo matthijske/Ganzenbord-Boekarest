@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ganzenbord Boekarest</title>
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+  <button id="fs-toggle" onclick="toggleFullscreen()" style="display: none;">⛶ Volledig Scherm</button>
+
+  <!-- Verbindingsmelding (scheids & spelers) -->
+  <div id="conn-banner">
+    <span id="conn-banner-text">⏳ Verbinden met de TV...</span>
+    <button class="btn btn-ghost btn-small" onclick="forceReconnect()">🔄 Nu opnieuw</button>
+  </div>
+
+  <!-- Korte meldingen -->
+  <div id="toast"></div>
+
+  <!-- ============ STARTSCHERM ============ -->
+  <div id="view-select" class="screen-view">
+    <h1 style="font-size: 2.1rem; color: var(--gold); font-weight: 900; text-align: center;">⚽ GANZENBORD BOEKAREST</h1>
+    <div id="resume-box" class="resume-box" style="display: none;"></div>
+    <p style="opacity: 0.85; max-width: 340px; font-size: 0.95rem; text-align: center;">Kies de rol van dit apparaat:</p>
+    <button class="btn btn-green" style="width: 100%; max-width: 320px;" onclick="initTV()">📺 1. Tablet / TV Weergave</button>
+    <button class="btn btn-purple" style="width: 100%; max-width: 320px;" onclick="showRefereeSetup()">⚖️ 2. Scheids</button>
+    <button class="btn btn-blue" style="width: 100%; max-width: 320px;" onclick="showPlayerSetup()">📱 3. Speler Deelnemen</button>
+  </div>
+
+  <!-- ============ SPELER AANMELDEN ============ -->
+  <div id="player-setup-view" class="screen-view" style="display: none;">
+    <div class="m-card compact-card">
+      <h2 style="color: var(--gold); text-align: center; font-size: 1.3rem;">📱 Speler Aanmelden</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px;">
+        <div>
+          <label class="input-label">Kamercode:</label>
+          <input type="number" inputmode="numeric" id="join-code" class="m-input" placeholder="1234">
+        </div>
+        <div>
+          <label class="input-label">Naam:</label>
+          <input type="text" id="join-name" class="m-input" placeholder="Je naam..." maxlength="12">
+        </div>
+      </div>
+      <div class="camera-box">
+        <video id="camera-stream" autoplay playsinline muted></video>
+        <img id="selfie-preview" style="display: none;" alt="Selfie">
+        <canvas id="selfie-canvas" width="180" height="180" style="display: none;"></canvas>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-yellow" id="btn-take-selfie" style="flex: 1; padding: 10px;" onclick="takeSelfie()">📸 Maak Selfie</button>
+        <button class="btn btn-blue" id="btn-retake-selfie" style="flex: 1; padding: 10px; display: none;" onclick="retakeSelfie()">🔄 Opnieuw</button>
+      </div>
+      <label for="file-selfie-input" class="fallback-upload">Camera werkt niet? Tik hier voor foto</label>
+      <input type="file" id="file-selfie-input" accept="image/*" capture="user" style="display: none;" onchange="handleFileSelfie(event)">
+      <button class="btn btn-green" id="btn-join-game" style="width: 100%; padding: 12px;" onclick="submitPlayerJoin()">✅ Naar de Dugout</button>
+    </div>
+  </div>
+
+  <!-- ============ SCHEIDS AANMELDEN ============ -->
+  <div id="ref-setup-view" class="screen-view" style="display: none;">
+    <div class="m-card">
+      <h2 style="color: var(--ref); text-align: center;">⚖️ Scheids Login</h2>
+      <label class="input-label">Kamercode (van TV):</label>
+      <input type="number" inputmode="numeric" id="ref-join-code" class="m-input" placeholder="4-cijferige code">
+      <button class="btn btn-purple" style="width: 100%;" onclick="connectReferee()">Verbind als Scheids</button>
+    </div>
+  </div>
+
+  <!-- ============ TV / TABLET ============ -->
+  <div id="tv-view">
+    <div class="pitch-container">
+      <div class="pitch-lines"></div>
+      <div class="pitch-center-circle"></div>
+      <div class="pitch-midline"></div>
+      <div id="board-grid"></div>
+
+      <div class="tv-sidebar">
+        <div class="sidebar-title">📊 Volgorde & Stand (63)</div>
+        <div class="leaderboard-list" id="tv-leaderboard"></div>
+
+        <div id="tv-sidebar-dice-box" class="sidebar-dice-box" style="display: none;">
+          <div id="tv-dice-turn-player" style="font-weight: 900; font-size: 0.85rem; text-align: center;">Speler gooit...</div>
+          <div class="dice-scene sidebar-dice-scene">
+            <div class="dice-cube" id="tv-dice-cube" style="transform: scale(0.58) rotateX(-15deg) rotateY(20deg);">
+              <div class="cube-face face-1"><div class="pip"></div></div>
+              <div class="cube-face face-6"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+              <div class="cube-face face-2"><div class="pip"></div><div class="pip"></div></div>
+              <div class="cube-face face-5"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+              <div class="cube-face face-3"><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+              <div class="cube-face face-4"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            </div>
+          </div>
+          <div id="tv-dice-status" style="font-size: 0.78rem; font-weight: 800; color: var(--gold); text-align: center;">Wachten op worp...</div>
+        </div>
+
+        <div class="sidebar-title" style="margin-top: 2px; font-size: 0.72rem;">🗂️ Categorieën</div>
+        <div class="cat-legend"></div>
+
+        <div id="tv-rules-box" class="sidebar-rules-box">
+          <div style="color:var(--gold);font-weight:900;text-transform:uppercase;margin-bottom:3px;">⚖️ Regels & Kaarten</div>
+          <div>🟨 <b>Geel:</b> 5 slokken | <b>2e Geel:</b> 1 beurt + Atje</div>
+          <div>🟥 <b>Rood:</b> 2 beurten + Atje</div>
+          <div>💥 <b>Kopduel:</b> Win = +1 vak | Verlies = -1 vak & Shotje</div>
+          <div>📺 <b>VAR (1x, na de uitslag):</b> Gelijk = Goal (Scheids Atje) | Fout = Buitenspel (Shotje)</div>
+          <div>✊ <b>Kritiek (vak 38):</b> Steen-papier-schaar vs Scheids</div>
+        </div>
+
+        <div style="font-size: 0.72rem; opacity: 0.75; text-align: center;">
+          Kamer Code: <span id="tv-room-code-badge" style="color:var(--gold); font-weight:900;">----</span>
+          • <span id="tv-net-status">⏳</span>
+        </div>
+      </div>
+
+      <div id="tv-var-overlay" class="var-tv-banner">
+        <div class="knvb-var-screen">
+          <span class="var-corner tl"></span>
+          <span class="var-corner tr"></span>
+          <span class="var-corner bl"></span>
+          <span class="var-corner br"></span>
+          <div id="tv-var-status" class="knvb-var-check">CHECK</div>
+          <h2 id="tv-var-title" class="knvb-var-decision">DOELPUNT</h2>
+          <div class="knvb-var-arrows-row">
+            <span class="knvb-arrow">←</span>
+            <span class="knvb-var-word">VAR</span>
+            <span class="knvb-arrow">→</span>
+          </div>
+          <p id="tv-var-sub" class="knvb-var-sub"></p>
+          <div class="knvb-var-footer">
+            <span class="knvb-badge-black">📺 VAR</span>
+            <span class="knvb-badge-outline">EREDIVISIE</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tv-card-overlay" class="tv-card-overlay" style="display: none;">
+        <div class="tv-card-shape"></div>
+        <h1 id="tv-card-title">KAART!</h1>
+        <p id="tv-card-reason"></p>
+        <p id="tv-card-sub"></p>
+      </div>
+
+      <div id="tv-free-play-overlay" class="tv-overlay" style="display: none;">
+        <div class="overlay-box">
+          <h1 style="color: var(--gold); font-size: 2rem;">📚 VRIJE QUIZMODUS — OVERIGE VRAGEN</h1>
+          <p style="opacity: 0.85;">De Scheids kiest nu een vraag uit de overgebleven ongespeelde vragen:</p>
+          <div id="tv-free-play-grid" class="free-play-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tv-lobby-overlay" class="tv-overlay">
+      <div class="overlay-box">
+        <h1 style="color: var(--gold); font-size: 2.2rem;">⚽ GANZENBORD BOEKAREST</h1>
+        <p style="font-size: 1.05rem; opacity: 0.85;">Ga op je telefoon naar de site en vul de kamercode in:</p>
+        <div id="tv-room-code" class="room-code-display">....</div>
+        <div id="tv-lobby-net" style="font-size: 0.8rem; opacity: 0.8;">⏳ Verbinden met server...</div>
+        <div id="tv-csv-status" class="csv-status">Vragenlijst inladen...</div>
+        <div style="width: 100%; margin-top: 6px;">
+          <h3 style="font-size: 0.95rem; text-transform: uppercase; margin-bottom: 10px; opacity: 0.7;" id="tv-lobby-count">Verbonden Spelers (0)</h3>
+          <div class="lobby-players-grid" id="tv-lobby-players"></div>
+        </div>
+        <div id="tv-lobby-msg" style="margin-top: 6px; color: var(--gold); font-weight: 700;">Wachten tot de Scheids het spel start...</div>
+      </div>
+    </div>
+
+    <div id="tv-roll-order-overlay" class="tv-overlay" style="display: none;">
+      <div class="overlay-box">
+        <h2 style="color: var(--gold); font-size: 2rem;">🎲 Wie mag er aftrappen?</h2>
+        <p id="tv-roll-order-sub">Iedereen gooit op zijn eigen telefoon. Hoogste worp begint!</p>
+        <div class="lobby-players-grid" style="margin-top: 15px;" id="tv-roll-order-grid"></div>
+      </div>
+    </div>
+
+    <div id="tv-special-overlay" class="tv-overlay" style="display: none;">
+      <div class="overlay-box">
+        <div id="tv-spec-icon" style="font-size: 4.5rem;">🚨</div>
+        <h1 id="tv-spec-title" style="color: var(--gold); font-size: 2.4rem;">SPECIAAL VAKJE!</h1>
+        <p id="tv-spec-desc" style="font-size: 1.65rem; font-weight: 800; line-height: 1.4;"></p>
+        <div id="tv-spec-extra"></div>
+        <div id="tv-spec-sub" style="font-size: 1.05rem; opacity: 0.8; margin-top: 8px;">Wachten op de Scheids...</div>
+      </div>
+    </div>
+
+    <div id="tv-question-overlay" class="tv-overlay" style="display: none;">
+      <div class="overlay-box question-full-box">
+        <div id="tv-q-cat" class="cat-pill">Categorie</div>
+        <div class="stakes-row" id="tv-stakes-row">
+          <div class="stake-pill stake-good" id="tv-stake-good">✅ Goed: Deel 3 slokken uit</div>
+          <div class="stake-pill stake-bad" id="tv-stake-bad">❌ Fout: Neem 3 slokken</div>
+        </div>
+        <h2 id="tv-q-text" style="display: none;">Vraagtekst...</h2>
+        <div id="tv-media-box" class="tv-media-stage" style="display: none;"></div>
+        <div id="tv-result-box" style="display: none;"></div>
+        <div id="tv-answer-media-box" class="tv-media-stage" style="display: none;"></div>
+        <div id="tv-q-status" style="font-size: 1.15rem; color: var(--gold); font-weight: 700; white-space: pre-line;">Wachten op de Scheids...</div>
+      </div>
+    </div>
+
+    <div id="tv-win-overlay" class="tv-overlay" style="display: none;">
+      <div class="overlay-box">
+        <div style="font-size: 4.5rem;">🏆</div>
+        <h1 id="tv-win-title" style="color: var(--gold); font-size: 2.3rem;">KAMPIOEN!</h1>
+        <p id="tv-win-sub" style="font-size: 1.2rem; opacity: 0.9;">Het Doel & De Kantine (Vak 63) is bereikt!</p>
+        <div style="font-size: 0.95rem; color: #10b981; font-weight: 800; margin-top: 8px;">De Scheids kan nu op zijn telefoon kiezen om door te gaan met alle overige vragen!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SPELER (TELEFOON) ============ -->
+  <div id="mobile-view" class="mobile-fullscreen" style="display: none;">
+    <div class="m-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img id="m-header-avatar" src="" class="avatar-small" alt="Avatar">
+        <div>
+          <div id="m-player-name" style="font-weight: 900; font-size: 1.1rem;">Speler</div>
+          <div id="m-tile-info" style="font-size: 0.78rem; opacity: 0.85; display: none;">Vak 1</div>
+        </div>
+      </div>
+      <button id="m-var-badge" class="btn btn-yellow" style="display: none; padding: 6px 10px; font-size: 0.76rem;" onclick="playerUseVar()">📺 VAR (1x)</button>
+    </div>
+
+    <div class="m-body-center">
+      <div id="m-lobby-card" class="m-card" style="text-align: center;">
+        <h3 style="color: var(--gold);">In de Dugout</h3>
+        <p style="opacity: 0.8;">Je zit klaar! Kijk naar de TV tot de scheids het spel start.</p>
+      </div>
+
+      <div id="m-roll-order-card" class="m-card" style="display: none; text-align: center;">
+        <h3>🎲 Gooi voor de Aftrap!</h3>
+        <div class="dice-scene" style="width: 110px; height: 110px; margin: 10px auto;">
+          <div class="dice-cube" id="m-order-dice" style="transform: scale(0.72) rotateX(-15deg) rotateY(20deg);">
+            <div class="cube-face face-1"><div class="pip"></div></div>
+            <div class="cube-face face-6"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            <div class="cube-face face-2"><div class="pip"></div><div class="pip"></div></div>
+            <div class="cube-face face-5"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            <div class="cube-face face-3"><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            <div class="cube-face face-4"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+          </div>
+        </div>
+        <button class="btn btn-yellow" style="width: 100%;" id="m-btn-roll-order" onclick="playerRollOrder()">🎲 Rol Dobbelsteen!</button>
+        <div id="m-roll-order-result" style="font-size: 1.3rem; font-weight: 900; color: var(--gold);"></div>
+      </div>
+
+      <div id="m-turn-card" class="m-card" style="display: none; text-align: center;">
+        <h2 style="color: var(--gold); font-size: 1.35rem;">Jij bent aan de beurt!</h2>
+        <div class="dice-scene" style="width: 110px; height: 110px; margin: 10px auto;">
+          <div class="dice-cube" id="m-turn-dice" style="transform: scale(0.72) rotateX(-15deg) rotateY(20deg);">
+            <div class="cube-face face-1"><div class="pip"></div></div>
+            <div class="cube-face face-6"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            <div class="cube-face face-2"><div class="pip"></div><div class="pip"></div></div>
+            <div class="cube-face face-5"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            <div class="cube-face face-3"><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            <div class="cube-face face-4"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+          </div>
+        </div>
+        <button class="btn btn-green" id="m-btn-roll" style="width: 100%; font-size: 1.15rem;" onclick="playerRollDice()">🎲 Rol de Dobbelsteen!</button>
+        <button class="btn btn-yellow" id="m-btn-step" style="display: none; width: 100%; font-size: 1.15rem;" onclick="playerExecuteSteps()">🏃 Zet Stappen!</button>
+      </div>
+
+      <div id="m-wait-turn-card" class="m-card" style="display: none; text-align: center;">
+        <h3 id="m-wait-turn-text" style="color: var(--gold);">Even wachten...</h3>
+        <p id="m-wait-turn-sub" style="opacity: 0.8; font-size: 0.95rem;">Kijk naar het bord op de TV.</p>
+      </div>
+
+      <div id="m-answer-card" class="m-card" style="display: none;">
+        <div id="m-q-cat" style="color: var(--gold); font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">Categorie</div>
+        <p id="m-q-text" style="font-size: 1.05rem; font-weight: 700; line-height: 1.3;">Vraag komt hier...</p>
+        <input type="text" id="m-input-ans" class="m-input" placeholder="Typ je antwoord..." autocomplete="off" maxlength="140">
+        <button class="btn btn-blue" id="m-btn-submit-ans" style="width: 100%;" onclick="playerSubmitAnswer()">Verstuur Antwoord</button>
+        <button class="btn btn-red" id="m-btn-skip-ans" style="width: 100%; margin-top: 4px;" onclick="playerSkipQuestion()">🏳️ Skip Vraag (Automatisch Fout)</button>
+        <div id="m-ans-status" style="font-size: 0.9rem; color: #10b981; font-weight: 800; text-align: center;"></div>
+      </div>
+
+      <div id="m-rps-card" class="m-card" style="display: none; text-align: center;">
+        <h3 id="m-rps-title" style="color: var(--gold);">✊✋✌️ Steen, papier, schaar tegen de Scheids!</h3>
+        <div class="rps-row">
+          <button class="rps-btn" id="m-rps-steen" onclick="playerRpsPick('steen')">✊<span>Steen</span></button>
+          <button class="rps-btn" id="m-rps-papier" onclick="playerRpsPick('papier')">✋<span>Papier</span></button>
+          <button class="rps-btn" id="m-rps-schaar" onclick="playerRpsPick('schaar')">✌️<span>Schaar</span></button>
+        </div>
+        <div id="m-rps-status" style="font-size: 0.9rem; font-weight: 800; opacity: 0.9;"></div>
+      </div>
+
+      <div id="m-result-card" class="m-card" style="display: none; text-align: center; background: rgba(0,0,0,0.4); border: 2px solid #fff;">
+        <div id="m-result-icon" style="font-size: 3.5rem;">✅</div>
+        <h1 id="m-result-title" style="font-size: 2rem; font-weight: 900;">GOED!</h1>
+        <p id="m-result-sub" style="font-size: 1.1rem; font-weight: 700;"></p>
+        <p id="m-result-extra" style="font-size: 0.9rem; opacity: 0.9;"></p>
+        <button class="btn btn-yellow var-pulse" id="m-result-var-btn" style="display: none; width: 100%;" onclick="playerUseVar()">📺 VAR AANVRAGEN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kaart-melding op de telefoon van de speler -->
+  <div id="m-card-overlay" class="m-card-overlay" style="display: none;" onclick="hidePlayerCardOverlay()">
+    <div class="tv-card-shape"></div>
+    <h2 id="m-card-overlay-title">KAART</h2>
+    <div id="m-card-overlay-reason" class="card-reason"></div>
+    <p id="m-card-overlay-sub" style="font-weight: 800;"></p>
+    <p style="font-size: 0.75rem; opacity: 0.7;">Tik om te sluiten</p>
+  </div>
+
+  <!-- ============ SCHEIDS (TELEFOON) ============ -->
+  <div id="ref-view" class="mobile-fullscreen" style="display: none;">
+    <div class="m-header" style="border-left: 6px solid var(--ref);">
+      <div>
+        <div style="font-weight: 900; font-size: 1.05rem; color: var(--ref);">⚖️ SCHEIDS</div>
+        <div style="font-size: 0.72rem; opacity: 0.75;" id="ref-status-sub">Dugout Beheer</div>
+      </div>
+      <button id="ref-top-cards-btn" class="btn btn-yellow" style="display: none; padding: 6px 10px; font-size: 0.72rem;" onclick="toggleRefPenaltyModal()">🟨🟥 Kaart / Kick</button>
+    </div>
+
+    <div class="m-body-center">
+      <div id="ref-lobby-card" class="m-card">
+        <h3 id="ref-player-count" style="font-size: 1rem;">Deelnemers (0):</h3>
+        <div id="ref-player-list" class="scroll-box"></div>
+        <div id="ref-csv-status" class="csv-status">Vragenlijst wordt gecontroleerd...</div>
+        <button class="btn btn-green" id="ref-btn-start" style="width: 100%;" onclick="refStartGame()">🚀 Start het Spel</button>
+      </div>
+
+      <div id="ref-wiegeloot-card" class="m-card" style="display: none; text-align: center;">
+        <h3 style="color: var(--gold);">🎲 Startvolgorde Gooien</h3>
+        <p id="ref-wiegeloot-status" style="font-size: 0.88rem; opacity: 0.85;">Wachten tot alle spelers hebben gegooid...</p>
+        <div id="ref-wiegeloot-list" class="scroll-box" style="max-height: 300px;"></div>
+        <button class="btn btn-ghost btn-small" id="ref-btn-roll-missing" style="width: 100%; display: none;" onclick="refRollMissing()">🎲 Gooi voor wie nog niet gegooid heeft</button>
+        <button class="btn btn-ghost btn-small" id="ref-btn-order-undo" style="width: 100%; display: none;" onclick="refUndoOrder()">↩️ Laatste keuze ongedaan maken</button>
+        <button class="btn btn-green" id="ref-btn-to-board-initial" style="width: 100%; display: none;" onclick="refConfirmOrder(this)">🏟️ Bevestig Volgorde & Naar Bord</button>
+      </div>
+
+      <div id="ref-board-card" class="m-card" style="display: none; text-align: center;">
+        <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--gold); font-weight: 800;">Spelbord Actief</div>
+        <h2 id="ref-next-player-title" style="font-size: 1.35rem;">Volgende: Speler</h2>
+        <p id="ref-board-sub" style="font-size: 0.88rem; opacity: 0.85;">Geef het startsein wanneer de speler mag gooien.</p>
+        <div id="ref-board-offline" class="offline-note" style="display: none;"></div>
+        <button class="btn btn-green" id="ref-btn-allow-roll" style="width: 100%; font-size: 1.1rem;" onclick="refAllowPlayerRoll()">🎲 Laat Speler Gooien</button>
+        <button class="btn btn-ghost btn-small" id="ref-btn-roll-for" style="width: 100%; display: none;" onclick="refRollForPlayer()">🎲 Gooi namens speler</button>
+        <button class="btn btn-ghost btn-small" id="ref-btn-skip-turn" style="width: 100%; display: none;" onclick="refConfirmSkipTurn()">⏭️ Beurt overslaan</button>
+        <button class="btn btn-ghost btn-small" id="ref-btn-manual-board" style="width: 100%; display: none;" onclick="refOpenManualPicker()">📚 Kies zelf een vraag</button>
+      </div>
+
+      <div id="ref-special-card" class="m-card" style="display: none; text-align: center;">
+        <div id="ref-spec-badge" class="cat-pill" style="align-self: center;">Speciaal Vakje</div>
+        <h3 id="ref-spec-title" style="color: var(--gold);">Gebeurtenis</h3>
+        <p id="ref-spec-desc" style="font-size: 0.92rem; line-height: 1.35;"></p>
+        <div id="ref-spec-buttons" style="display: flex; flex-direction: column; gap: 8px; width: 100%;"></div>
+      </div>
+
+      <div id="ref-pre-question-card" class="m-card" style="display: none; text-align: center;">
+        <div id="ref-pre-cat" class="cat-pill" style="align-self: center;">Categorie</div>
+        <h3 id="ref-pre-title">Speler staat op het vakje!</h3>
+        <div id="ref-pre-box" class="secret-ans-box" style="text-align: left; font-size: 0.82rem;">
+          <div style="opacity: 0.75; font-size: 0.68rem;">KOMENDE VRAAG:</div>
+          <div id="ref-preview-q">...</div>
+          <div style="opacity: 0.75; font-size: 0.68rem; margin-top: 6px;">ANTWOORD:</div>
+          <div id="ref-preview-a" style="color: #fff;">...</div>
+        </div>
+        <div id="ref-pre-noq" class="offline-note" style="display: none;"></div>
+        <button class="btn btn-yellow" id="ref-btn-pre-show" style="width: 100%; font-size: 1.1rem;" onclick="refShowQuestion()">📺 Show Vraag</button>
+        <button class="btn btn-ghost btn-small" id="ref-btn-pre-manual" style="width: 100%;" onclick="refOpenManualPicker()">🔄 Andere vraag kiezen</button>
+        <button class="btn btn-ghost btn-small" id="ref-btn-pre-skip" style="width: 100%;" onclick="refSkipQuestion()">⏭️ Vraag overslaan</button>
+      </div>
+
+      <div id="ref-judge-card" class="m-card" style="display: none; max-height: 86dvh;">
+        <div style="font-size: 0.75rem; color: var(--gold); text-transform: uppercase; font-weight: 800;" id="ref-q-active-cat">Vraag Actief</div>
+        <p id="ref-q-text" style="font-weight: 700; font-size: 0.9rem;"></p>
+        <div class="secret-ans-box" style="padding: 8px 10px;">
+          <span style="font-size: 0.68rem; text-transform: uppercase; display: block; opacity: 0.8;">Geheim Antwoord:</span>
+          <span id="ref-q-secret-ans" style="font-size: 0.92rem;">...</span>
+        </div>
+        <div id="ref-judge-hint" class="ref-hint"></div>
+        <div id="ref-answers-list" class="scroll-box" style="max-height: 44vh;"></div>
+        <div id="ref-var-info" class="var-info" style="display: none;"></div>
+        <button class="btn btn-yellow" id="ref-btn-show-result" style="width: 100%; display: none;" onclick="refShowResult()">📢 Show Resultaat</button>
+        <button class="btn btn-blue" id="ref-btn-back-to-board" style="width: 100%; display: none;" onclick="refBackToBoard()">🏟️ Naar Bord</button>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+          <button class="btn btn-ghost btn-small" id="ref-btn-judge-manual" onclick="refOpenManualPicker()">🔄 Vraag laadt niet?</button>
+          <button class="btn btn-ghost btn-small" id="ref-btn-judge-skip" onclick="refSkipQuestion()">⏭️ Overslaan</button>
+        </div>
+      </div>
+
+      <div id="ref-kopduel-card" class="m-card" style="display: none;">
+        <div style="font-size: 0.78rem; color: var(--gold); text-transform: uppercase; font-weight: 800;">💥 KOPDUEL INSCHATTINGSVRAAG</div>
+        <p id="ref-kd-text" style="font-weight: 700; font-size: 0.9rem;"></p>
+        <div class="secret-ans-box" style="padding: 8px 10px;">
+          <span style="font-size: 0.68rem; text-transform: uppercase; display: block; opacity: 0.8;">Juiste Getal / Antwoord:</span>
+          <span id="ref-kd-secret-ans" style="font-size: 0.95rem;">...</span>
+        </div>
+        <div id="ref-kd-answers" class="scroll-box" style="max-height: 150px;"></div>
+        <div id="ref-kd-actions" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        <button class="btn btn-blue" id="ref-kd-to-board" style="width: 100%; display: none;" onclick="refContinueAfterKopduel()">🏃 Verplaats Pion & Verder</button>
+        <button class="btn btn-ghost btn-small" id="ref-btn-kd-manual" style="width: 100%;" onclick="refOpenManualPicker()">🔄 Vraag laadt niet? Kies andere</button>
+      </div>
+
+      <div id="ref-game-over-card" class="m-card" style="display: none; text-align: center;">
+        <div style="font-size: 3rem;">🏆</div>
+        <h2 id="ref-win-name" style="color: var(--gold);">Winnaar!</h2>
+        <p style="font-size: 0.88rem; opacity: 0.85;">Het bordspel is uitgespeeld! Wil je doorgaan met alle overgebleven vragen als groepsvragen zonder slokken?</p>
+        <button class="btn btn-green" style="width: 100%;" onclick="refStartFreePlay()">🎉 Doorgaan met alle vragen</button>
+      </div>
+
+      <div id="ref-picker-card" class="m-card" style="display: none; max-height: 86dvh;">
+        <h3 id="ref-picker-title" style="color: var(--gold); text-align: center; font-size: 1rem;">📚 Kies een Categorie</h3>
+        <div id="ref-picker-body" class="scroll-box" style="max-height: 72dvh;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kaarten & spelersbeheer (scheids) -->
+  <div id="ref-penalty-modal" class="ref-modal-overlay" style="display: none;">
+    <div id="ref-penalty-content" class="m-card"></div>
+  </div>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>
