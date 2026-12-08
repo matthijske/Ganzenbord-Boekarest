@@ -951,3 +951,48 @@ html, body {
 
 /* VAR-knop laten opvallen */
 .var-pulse { animation: activePulse 0.9s infinite alternate; }
+
+/* =====================================================
+   v7 TOEVOEGINGEN
+   ===================================================== */
+
+/* Subtiele melding bij terugkaatsen van vak 63 */
+.tv-bounce-note {
+  position: absolute;
+  top: 26px;
+  left: calc((100% - 241px) / 2);
+  transform: translateX(-50%);
+  z-index: 380;
+  background: rgba(0, 0, 0, 0.82);
+  border: 2px solid var(--gold);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  pointer-events: none;
+}
+
+/* Scheids: kaart staat in beeld */
+.ref-card-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-width: 476px;
+  margin: 0 auto;
+  z-index: 1600;
+  background: #111827;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
