@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
-   GANZENBORD BOEKAREST — app.js (v10)
+   GANZENBORD BOEKAREST — app.js (v11)
    Eén script voor drie rollen:
    - TV / tablet : de "host". Houdt de volledige spelstatus bij.
    - Scheids     : client. Stuurt beslissingen naar de TV.
@@ -1273,7 +1273,10 @@ const TV_HANDLERS = {
     handleKopduelVerdictOnTV(data);
   },
 
+  // Scheids tikt op "verder" na een kopduel: bij gelijkspel komt er een nieuwe kopduelvraag,
+  // anders verschuift de gooier 1 vakje.
   REF_CONTINUE_AFTER_KOPDUEL() {
+    if (phase === 'kopduel_tie') { nextKopduelAfterTieOnTV(); return; }
     if (phase !== 'kopduel_result') return;
     continueAfterKopduelMoveOnTV();
   },
@@ -1360,7 +1363,7 @@ function kickPlayer(id) {
   if (phase === 'wiegeloot') checkWiegelootComplete();
   else if (phase === 'order') startWiegeloot();
   else if (wasCurrent && !['lobby', 'gameover', 'free_pick'].includes(phase)) goToBoard(false);
-  else if (inKopduel && ['preview', 'question', 'kopduel_result'].includes(phase)) goToBoard(true);
+  else if (inKopduel && ['preview', 'question', 'kopduel_result', 'kopduel_tie'].includes(phase)) goToBoard(true);
   else if (phase === 'board') goToBoard(false);
   else if (round && phase === 'question') sendAnswersUpdate();
 }
@@ -2216,16 +2219,8 @@ function closeVarScreenOnTV() {
 function handleKopduelVerdictOnTV(data) {
   const kd = round.kopduel;
   if (data.outcome === 'TIE') {
-    phase = 'transition';
-    hideAllTVOverlays();
-    stopTVMedia();
-    setTimeout(() => {
-      if (phase !== 'transition') return;
-      const p1 = getPlayer(kd.p1Id);
-      const p2 = getPlayer(kd.p2Id);
-      if (!p1 || !p2) { goToBoard(true); return; }
-      prepareKopduelPreviewOnTV(p1, p2);
-    }, 1200);
+    phase = 'kopduel_tie';
+    renderKopduelTieOnTV();
     return;
   }
 
@@ -2235,6 +2230,59 @@ function handleKopduelVerdictOnTV(data) {
   round.rollerWon = data.winnerId === kd.rollerId;
   renderKopduelResultOnTV();
   openVarWindow();
+}
+
+// Gelijkspel bij een kopduel: uitslag in beeld + de scheids doet een atje.
+// Blijft staan tot de scheids op "Nieuwe kopduelvraag" tikt.
+function renderKopduelTieOnTV() {
+  const kd = round && round.kopduel;
+  if (!kd) return;
+  stopTVMedia();
+  const ov = $('tv-question-overlay');
+  ov.style.display = 'flex';
+  ov.classList.add('has-results');
+  const resBox = $('tv-result-box');
+  resBox.style.display = 'flex';
+  const rows = [kd.p1Id, kd.p2Id].map(pid => {
+    const p = getPlayer(pid);
+    const ans = receivedAnswers[pid];
+    return `
+      <div class="res-row-card" style="background:rgba(245, 158, 11, 0.2); border-color:#f59e0b;">
+        <div><strong>${esc(p ? p.name : '?')}</strong> gokte: <b>"${esc(ans !== undefined ? ans : '-')}"</b></div>
+        <div style="font-weight:900; color:#f59e0b;">🤝 GELIJKSPEL</div>
+      </div>
+    `;
+  }).join('');
+  resBox.innerHTML = rows + '<div class="res-summary">🤝 GELIJKSPEL! &nbsp;🍺 De scheids doet een atje &nbsp;•&nbsp; 💥 Er komt een nieuwe kopduelvraag</div>';
+
+  $('tv-q-status').innerText = `Juiste antwoord: ${correctAnswerText()}`;
+  if (round.q) mountTVMedia(round.q.ansType, round.q.ansMedia, $('tv-answer-media-box'));
+  playAudioBeep(400, 0.3);
+
+  const names = {};
+  [kd.p1Id, kd.p2Id].forEach(id => { const p = getPlayer(id); names[id] = p ? p.name : '?'; });
+  emit({
+    type: 'SHOW_PLAYER_RESULT',
+    verdicts: {},
+    goodText: '',
+    badText: '',
+    names,
+    isKopduel: true,
+    isTie: true,
+    summary: '🍺 De scheids doet een atje!\n💥 Er komt een nieuwe kopduelvraag',
+    freePlayMode: false
+  });
+}
+
+// Na het gelijkspel: zelfde twee spelers, nieuwe kopduelvraag
+function nextKopduelAfterTieOnTV() {
+  const kd = round && round.kopduel;
+  hideAllTVOverlays();
+  stopTVMedia();
+  const p1 = kd && getPlayer(kd.p1Id);
+  const p2 = kd && getPlayer(kd.p2Id);
+  if (!p1 || !p2) { goToBoard(true); return; }
+  prepareKopduelPreviewOnTV(p1, p2);
 }
 
 // Korte samenvatting van een kopduel: wie drinkt er een shotje en wie verschuift er.
@@ -3411,6 +3459,16 @@ function handlePlayerIncomingData(data) {
       hideAllMobileCards();
       varRequestPending = false;
       setDisplay('m-result-card', 'flex');
+      // Kopduel gelijkspel: voor iedereen hetzelfde scherm
+      if (data.isTie) {
+        $('mobile-view').style.backgroundColor = '#ca8a04';
+        $('m-result-icon').innerText = '🤝';
+        $('m-result-title').innerText = 'GELIJKSPEL!';
+        $('m-result-sub').innerText = data.summary || '🍺 De scheids doet een atje!';
+        $('m-result-extra').innerText = 'Kijk naar de TV.';
+        updateMobileVarButton();
+        break;
+      }
       if (myVerdict) {
         $('mobile-view').style.backgroundColor = myVerdict.correct ? '#16a34a' : '#dc2626';
         $('m-result-icon').innerText = data.isKopduel ? (myVerdict.correct ? '🏆' : '❌') : (myVerdict.correct ? '✅' : '❌');
@@ -3896,12 +3954,15 @@ function handleRefIncomingData(data) {
       refResultShown = true;
       if (data.isKopduel) {
         showRefCard('ref-kopduel-card');
-        $('ref-kd-actions').innerHTML = '<div class="ref-hint">Uitslag staat op de TV.</div>';
+        $('ref-kd-actions').innerHTML = data.isTie
+          ? '<div class="ref-hint" style="color:var(--gold); font-weight:800; opacity:1;">🤝 Gelijkspel staat op de TV. Jij doet een atje! 🍺</div>'
+          : '<div class="ref-hint">Uitslag staat op de TV.</div>';
         setDisplay('ref-btn-kd-manual', 'none');
         const btn = $('ref-kd-to-board');
         btn.style.display = 'inline-flex';
         btn.disabled = false;
-        btn.innerText = refKopduel ? `🏃 Verplaats ${refKopduel.p1Name} & verder` : '🏃 Verplaats pion & verder';
+        if (data.isTie) btn.innerText = '💥 Nieuwe kopduelvraag';
+        else btn.innerText = refKopduel ? `🏃 Verplaats ${refKopduel.p1Name} & verder` : '🏃 Verplaats pion & verder';
         if (refQ) updateRefMediaControls('ref-kopduel-card', refQ.ansType);
         renderRefVarBox();
       } else {
@@ -4376,7 +4437,7 @@ function refPickKopduelWinner(winnerId) {
 
 function refPickKopduelTie() {
   if (!clientSend({ type: 'REF_KOPDUEL_VERDICT', outcome: 'TIE' })) return;
-  $('ref-kd-actions').innerHTML = '<div class="ref-hint">⏳ Nieuwe kopduelvraag wordt geladen...</div>';
+  $('ref-kd-actions').innerHTML = '<div class="ref-hint">⏳ Gelijkspel wordt op de TV getoond...</div>';
 }
 
 function refContinueAfterKopduel() {
