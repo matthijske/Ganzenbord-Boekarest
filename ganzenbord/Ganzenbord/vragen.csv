@@ -1,19 +1,451 @@
 ﻿Categorie;Prioriteit;Type;Media;Vraag;Antwoord;Antwoord_Type;Antwoord_Media;Beloning;Straf;Groepsvraag
-roemenie;1;video;media/video/vraag/33.mp4;Wat is er bijzonder aan dit doelpunt?;Het heeft de puskas award gewonnen, terwijl het niet eens doelpunt van de maand was;foto;media/video/antwoord/33.png;Deel 3 slokken uit;Neem 3 slokken;NEE
-roemenie;2;video;media/video/vraag/34.mp4;Wat gebeurt er verder?;De bal gaat via de rode strandbal in de goal;video;media/video/antwoord/34.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-wk;2;video;media/video/vraag/35.mp4;Hoe loopt het filmpje af?;Torres schiet de bal naast;video;media/video/antwoord/35.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-wk;1;video;media/video/vraag/36.mp4;Hoe loopt het filmpje af?;De keeper redt en het wordt een corner;video;media/video/antwoord/36.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Door welke speler heeft Birmingham City het rugnummer 22 ge-retired?;Jude Bellingham;foto;media/algemeen/22.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;In welk jaar is RKVV Nieuwkuijk opgericht?;1927;foto;media/algemeen/vvnk.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Van welke club heeft het stadion de naam 'Craven Cottage'?;Fulham FC;foto;media/algemeen/cottage.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Welke trainer verstopte zichzelf in een wasmand om toch de kleedkamer in te kunnen ondanks een schorsing?;José Mourinho;foto;media/algemeen/wasmand.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Messi's allereerste contract is niet op normaal papier gezet. Waar heeft Messi zijn eerste handtekening op gezet?;Een papieren servet;foto;media/algemeen/servet.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Er is in het jaar 2000 veel kritiek geweest op de rugnummerkeuze van Gianluigi Buffon. Om welk nummer ging dit?;88;foto;media/algemeen/88.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Iván Zamorano speelde bijna zijn hele carrière met nummer 9, maar bij Inter ging dit nummer naar Ronaldo. Wat was zijn nieuwe nummer?;1+8;foto;media/algemeen/18.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Wat houdt de blauwe kaart in?;Een tijdstraf van 10 minuten;foto;media/algemeen/smurf.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Welke trainer huurde zakkenrollers in tijdens een gezamenlijk diner met  de selectie?;Mikel Arteta;foto;media/algemeen/tette.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Wat is de onderliggende betekenis van 'Acht Cola Acht Bier'?;All Cops Are Bastards;foto;media/algemeen/acab.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Noem een voetbalclub die deelneemt aan de competitie van een ander land dan het land waarin de club gevestigd is.;AS Monaco, FC Andorra, FC Vaduz, Wrexham, Montreal, Toronto, Vancouver, Wellington Phoenix;foto;media/algemeen/land.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Waarom kreeg Eden Hazard in een bekerwedstrijd tegen Swansea City een rode kaart?;Hij trapte de ballenjongen;foto;media/algemeen/wodka.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Tegen welk Engels prof team heb ik ooit een wedstrijd gespeeld? (atje voor de scheids als je ook de uitslag goed hebt);Bristol City (33-0);tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Wat is de club met de langste clubnaam ter wereld?;NAC Breda (of een van die andere drie);foto;media/algemeen/lang.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Jij wilt een inworp nemen, maar je tegenstander doet irritant en je hoekt hem neer. Je krijgt rood. Hoe gaat het spel verder?;Jouw team heeft nog steeds de inworp;foto;media/algemeen/gek.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;foto;media/algemeen/ronaldinho1.png;Welke speler moet op de puntjes staan?;Ronaldinho;foto;media/algemeen/ronaldinho2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Voordat Juventus zwart-witte shirtjes kreeg, hadden de shirtjes een andere kleur. Welke kleur?;Roze;foto;media/algemeen/roze.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Wat is het verband tussen Sir Bobby Charlton en Charlton Atletic?;Niks;foto;media/algemeen/charl.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Als je in Italië (vanaf serie B) sportiviteit of fair play laat zien, welke kaart kan je dan krijgen?;Groene kaart;foto;media/algemeen/groen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Welke speler heeft ooit tijdens een WK-wedstrijd op het veld gepoept?;Gary Lineker;foto;media/algemeen/poep.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;1;tekst;;Vanaf welk moment mag een scheidsrechter gele en rode kaarten uitdelen bij een wedstrijd?;Het moment dat hij de kleedkamer verlaat voor de veldinspectie;foto;media/algemeen/kaart.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Waar staat de afkorting AZ voor?;Alkmaar Zaanstreek;foto;media/algemeen/az.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Van wie verloor Feyenoord de Conference League finale in 2022?;AS Roma;foto;media/algemeen/confetti.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Welke oud voetballer is oprichter van de Kings League?;Gerard Piqué;foto;media/algemeen/king.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Welke voetballer passeerde als eerst de grens van 100 miljoen voor een transfer?;Gareth Bale;foto;media/algemeen/bil.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Wat is het hoogstgelegen stadion van Nederland?;Het Parkstad Limburg Stadion;foto;media/algemeen/koempel.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Welke 4 clubs zijn nog nooit uit de eredivisie gedegradeerd?;Ajax, Feyenoord, PSV en FC Utrecht;foto;media/algemeen/uuu.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Noem een club die betrokken is geweest bij een vliegtuigramp;Chapecoense, Palmas FR of Manchester United;foto;media/algemeen/vliegtuig.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Welk team heeft vaker de Champions League gewonnen dan dat ze landskampioen zijn geworden?;Nottingham Forest;foto;media/algemeen/not.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Welke Engelse speler werd in 2021 met zijn transfer van 117,5 miljoen euro de duurste Engelse speler van dat moment?;Jack Grealish;foto;media/algemeen/grealish.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Welk stadion wordt bedoeld met 'The Theatre of Dreams'?;Old Trafford;foto;media/algemeen/manu.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Hoe wordt de Champions League finale van 2005 tussen Liverpool en AC Milan ook wel genoemd?;Het Mirakel van Istanbul;foto;media/algemeen/boel.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Tegen wie scoorde Diego Maradona de 'Hand van God'-goal?;Engeland;foto;media/algemeen/eng.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Voor welke Argentijnse jeugdclub speelde Lionel Messi?;Newell's Old Boys;foto;media/algemeen/boys.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Welke Premier League club heeft in het logo een duivel staan met een drietand?;Manchester United;foto;media/algemeen/united.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Wat is de Nederlandse vertaling van 'Camp Nou'?;Nieuw veld;foto;media/algemeen/camp.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Welke keeper weigerde het in 2019 om gewisseld te worden?;Kepa Arrizabalaga;foto;media/algemeen/kepa.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Wat was het enige team dat van Bayer Leverkusen kon winnen in het seizoen 2023/2024;Atalanta;foto;media/algemeen/atalanta.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Welk team won de Champions League in het coronaseizoen 2019/2020?;Bayern München;foto;media/algemeen/covid.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Op welk eiland is Cristiano Ronaldo geboren?;Madeira;foto;media/algemeen/madeira.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Wat is de betekenis van 'Borussia'?;Latijnse naam voor Pruisen;foto;media/algemeen/pruisen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Nadat Mario Balotelli tegen Manchester United scoorde, liet hij een ondershirt zien met een tekst er op. Wat stond er op het shirt?;Why always me?;foto;media/algemeen/balo.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Loris Karius heeft de Champions league van 2018 cadeau gegeven aan de tegenstander. Tegen welke speler gooide hij de bal aan bij de 1-0?;Karim Benzema;foto;media/algemeen/bens.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;In plaats van dat de sponsor de club betaalt, ging het bij Barcelona bij één sponsor precies andersom. Aan welke sponsor betaalde Barcelona geld?;UNICEF;foto;media/algemeen/unicef.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Waar staat de afkorting 'RB' voor bij RB Leipzig?;RasenBallsport;foto;media/algemeen/rb.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Noem een Nederlandse profclub die vernoemd is naar een Griekse God of held;Heracles Almelo of Ajax;foto;media/algemeen/god.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Wat was de bijnaam van Dennis Bergkamp?;The Non-Flying Dutchman;foto;media/algemeen/bergkamp.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Als je een penalty rechtstreeks in je eigen doel schiet, wat gebeurt er?;Corner of indirecte vrij trap voor de tegenstander;foto;media/algemeen/pingel.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Noem een speler die is gebeten door Luis Suárez;Otman Bakkal, Branislav Ivanović en Giorgio Chiellini;foto;media/algemeen/haphap.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+algemeen;2;tekst;;Wie is de enige keeper die ooit de Ballon d'Or gewonnen heeft?;Lev Yashin;foto;media/algemeen/lev.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/10.png;Op welke 4 clubs is dit logo gebaseerd?;Brighton & Hove Albion, FCSB, Atalanta & Boca Juniors;foto;media/foto/antwoord/10.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/25.png;Welk stadion is dit?;Philips Stadion van PSV;foto;media/foto/antwoord/25.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/41.png;Wie is dit toen die kleiner was?;Zlatan Ibrahimović;foto;media/foto/antwoord/41.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/8.png;Op welke 3 clubs is dit logo gebaseerd?;Tottenham Hotspur, FC Twente & AC Milan;foto;media/foto/antwoord/8.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/23.png;Welk stadion is dit?;San Siro van AC Milan & Internazionale;foto;media/foto/antwoord/23.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/24.png;Welk stadion is dit?;Wembley;foto;media/foto/antwoord/24.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/31.png;Wie mist er op de elftalfoto?;Dirk Kuijt;foto;media/foto/antwoord/31.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/32.png;Wie mist er op de elftalfoto?;Jerdy Schouten;foto;media/foto/antwoord/32.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/47.png;Wie is dit toen die kleiner was?;Bruno Fernandes;foto;media/foto/antwoord/47.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/11.png;Welke 2 mensen zijn hier samengevoegd?;Edgar Davids & Erling Braut Haaland;foto;media/foto/antwoord/11.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/12.png;Welke 2 mensen zijn hier samengevoegd?;Cristiano Ronaldo & Arjen Robben;foto;media/foto/antwoord/12.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/27.png;Welk stadion is dit?;La Bombonera van Boca Juniors;foto;media/foto/antwoord/27.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/43.png;Wie is dit toen die kleiner was?;Wesley Sneijder;foto;media/foto/antwoord/43.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/33.png;Wie mist er op de elftalfoto?;Keyan Varela;foto;media/foto/antwoord/33.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/34.png;Wie mist er op de elftalfoto?;Ivan Rakitić;foto;media/foto/antwoord/34.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/49.png;Wie is dit toen die kleiner was?;Héctor Bellerín;foto;media/foto/antwoord/49.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/50.png;Wie is dit toen die kleiner was?;Mohamed Ihatarren;foto;media/foto/antwoord/50.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/22.png;Welk stadion is dit?;Abe Lenstra Stadion van SC Heerenveen;foto;media/foto/antwoord/22.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/38.png;Wie mist er op de elftalfoto?;Matthijs de Ligt;foto;media/foto/antwoord/38.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/13.png;Welke 2 mensen zijn hier samengevoegd?;Zlatan Ibrahimović & Lamine Yamal;foto;media/foto/antwoord/13.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/14.png;Welke 2 mensen zijn hier samengevoegd?;Luka Modrić & Mohammed Salah;foto;media/foto/antwoord/14.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/4.png;Op welke 3 clubs is dit logo gebaseerd?;RC Strasbourg, FC Utrecht & Internazionale;foto;media/foto/antwoord/4.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/19.png;Welke 2 mensen zijn hier samengevoegd?;Merijn Verdijk & Niels van de Wiel;foto;media/foto/antwoord/19.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/20.png;Welke 2 mensen zijn hier samengevoegd?;Yip van Son & Stijn de Gouw;foto;media/foto/antwoord/20.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/35.png;Wie mist er op de elftalfoto?;Crysencio Summerville;foto;media/foto/antwoord/35.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;1;foto;media/foto/vraag/36.png;Wie mist er op de elftalfoto?;Toni Kroos;foto;media/foto/antwoord/36.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/9.png;Op welke 3 clubs is dit logo gebaseerd?;Wolverhampton Wanderers FC, SL Benfica & Hamburger SV;foto;media/foto/antwoord/9.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/26.png;Welk stadion is dit?;Allianz Arena van Bayern München;foto;media/foto/antwoord/26.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/42.png;Wie is dit toen die kleiner was?;Lionel Messi;foto;media/foto/antwoord/42.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/7.png;Op welke 3 clubs is dit logo gebaseerd?;Valencia, PSG & Leicester City;foto;media/foto/antwoord/7.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/39.png;Wie mist er op de elftalfoto?;Ángel Di María;foto;media/foto/antwoord/39.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/40.png;Wie mist er op de elftalfoto?;Antoine Griezmann;foto;media/foto/antwoord/40.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/15.png;Welke 2 mensen zijn hier samengevoegd?;Virgil van Dijk & Carles Puyol;foto;media/foto/antwoord/15.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/16.png;Welke 2 mensen zijn hier samengevoegd?;Ruud Gullit & Wayne Rooney;foto;media/foto/antwoord/16.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/48.png;Wie is dit toen die kleiner was?;Luka Modrić;foto;media/foto/antwoord/48.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/28.png;Welk stadion is dit?;Europa Sports Stadium van Gibraltar;foto;media/foto/antwoord/28.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/44.png;Wie is dit toen die kleiner was?;Harry Kane;foto;media/foto/antwoord/44.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/1.png;Op welke 3 clubs is dit logo gebaseerd?;Vitesse, Hannover 96 & Swansea City;foto;media/foto/antwoord/1.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/2.png;Op welke 3 clubs is dit logo gebaseerd?;Club Brugge, PSV & Sunderland;foto;media/foto/antwoord/2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/17.png;Welke 2 mensen zijn hier samengevoegd?;Ryan Fage & Nazjir Held;foto;media/foto/antwoord/17.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/18.png;Welke 2 mensen zijn hier samengevoegd?;Mark van Bommel & Ruben van Bommel;foto;media/foto/antwoord/18.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/5.png;Op welke 3 clubs is dit logo gebaseerd?;NEC, FC Volendam & RKC Waalwijk;foto;media/foto/antwoord/5.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/6.png;Op welke 3 clubs is dit logo gebaseerd?;SC Heerenveen, Celtic FC & Arsenal;foto;media/foto/antwoord/6.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/21.png;Welk stadion is dit?;Grolsch Veste van FC Twente;foto;media/foto/antwoord/21.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/37.png;Wie mist er op de elftalfoto?;Achraf Hakimi;foto;media/foto/antwoord/37.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/29.png;Welke stadions zijn dit?;Anfield van Liverpool & Goodison Park (oud stadion) van Everton;foto;media/foto/antwoord/29.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/30.png;Welke stadions zijn dit?;Parc des Princes van PSG & Stade Jean-Bouin van Paris FC;foto;media/foto/antwoord/30.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/45.png;Wie is dit toen die kleiner was?;Erling Braut Haaland;foto;media/foto/antwoord/45.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/46.png;Wie is dit toen die kleiner was?;Cristiano Ronaldo;foto;media/foto/antwoord/46.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+foto;2;foto;media/foto/vraag/3.png;Op welke 3 clubs is dit logo gebaseerd?;FC Köln, Real Madrid & Lazio (Manchter City);foto;media/foto/antwoord/3.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/wow.png;Hoeveel toeschouwers passen er maximaal in het Europa Point Stadium?;2500 toeschouwers;foto;media/kopduel/antwoord/wow.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/pingping.png;Hoeveel toeschouwers passen er maximaal in het Rungrado 1 mei stadion?;114.000;foto;media/kopduel/antwoord/pingping.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;In welk jaar is FCSB opgericht?;1947;foto;media/kopduel/antwoord/opr1.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;In welk jaar is de Roemeense competitie opgericht?;1909;foto;media/kopduel/antwoord/opr2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel interlands heeft Gheorghe Hagi gespeeld?;124 wedstrijden;foto;media/kopduel/antwoord/hagii.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel toeschouwers had de Premier League in totaal in 2025/2026?;15,9 miljoen;foto;media/kopduel/antwoord/pl.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel kubieke meter beton is er gebruikt voor het bouwen van de Allianz Arena inclusief parkeergarage?;~205.000 m3;foto;media/kopduel/antwoord/betton.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/oet.png;Hoeveel toeschouwers passen er maximaal in het Stade Du 4-Août?;40000;foto;media/kopduel/antwoord/oet.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel doelpunten heeft Denilho Cleonise voor RKC gemaakt?;10;foto;media/kopduel/antwoord/nice.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel doelpunten heeft Chris Lokesa voor RKC gemaakt?;10 doelpunten;foto;media/kopduel/antwoord/lopoesa.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/random.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;1271 km;foto;media/kopduel/antwoord/random.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel wedstrijden heeft Gheorghe Hagi voor Steaua Boekarest gespeeld?;24;foto;media/kopduel/antwoord/hatsie.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel wedstrijden heeft Marcel Brands voor RKC gespeeld?;391 wedstrijden;foto;media/kopduel/antwoord/brand.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel interlands heeft Aziz Behich gespeeld?;91 interlands;foto;media/kopduel/antwoord/behich.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel mensen hebben de stadions bezocht afgelopen WK?;6,8 miljoen;foto;media/kopduel/antwoord/toeschouwers.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel hotdogs zijn er verkocht in de stadions afgelopen WK?;675.000;foto;media/kopduel/antwoord/hotdog.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/fcsb2.png;In mijn zoektocht naar kaartjes voor FCSB vond ik deze vakken. Ik wil 5 kaartjes, wat kost het me? (euro);250 lei = 46,80 euro;foto;media/kopduel/antwoord/fcsb2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/cl.png;Ik zag dit lounge pakket voor de Champions League finale in Madrid in juni. Wat kost dit?;13900 euro;foto;media/kopduel/antwoord/cl.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;In welk jaar is Manchester City opgericht?;1880;foto;media/kopduel/antwoord/opr7.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;In welk jaar is de Eredivisie opgericht?;1956;foto;media/kopduel/antwoord/opr8.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel minuten heeft Roy Kuijpers voor RKC waalwijk gespeeld?;1950 minuten;foto;media/kopduel/antwoord/royke.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel minuten heeft Nazjir Held voor RKC gespeeld?;3192;foto;media/kopduel/antwoord/held.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/travis.png;Hoe vaak kan Matthijs de Ligt van zijn jaarsalaris de Travis Scott skin in Fortnite kopen?;1.361.533 Travis Scott skins;foto;media/kopduel/antwoord/travis.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Ronaldo wil voor een geheel weeksalaris zijn auto in de Sint Jans garage in Den Bosch neerzetten. Hoelang mag hij zijn auto staan?;526,5 jaar;foto;media/kopduel/antwoord/parkeren.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/duur.png;We gaan met z'n vijven naar FC Eindhoven - RKC en dit is wat we kopen. Wat zijn we kwijt?;635,75;foto;media/kopduel/antwoord/duur.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/real.png;Ik heb op de website van Real Madrid dit pakkie samengesteld. Hoeveel kost het om dit thuis te krijgen?;243,50 euro;foto;media/kopduel/antwoord/real.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel doelpunten heeft Brent de Wijs in totaal voor Nieuwkuijk gemaakt?;145 doelpunten;foto;media/kopduel/antwoord/brutus.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;In welk jaar is Millwall opgericht?;1885;foto;media/kopduel/antwoord/opr4.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel wedstrijden heeft Ruud Swinkels voor FC Eindhoven gespeeld?;297 wedstrijden;foto;media/kopduel/antwoord/swinkel.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel interlands heeft Saïd Bakari gespeeld?;51 interlands;foto;media/kopduel/antwoord/said.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Als Adebayo Akinfenwa zijn gewicht in goud zou krijgen en het verkoopt, hoe vaak kan hij mijn auto kopen?;423 keer;foto;media/kopduel/antwoord/auto.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/water.png;Haaland geeft 5 jaarsalarissen uit aan deze flessen water van Albert Heijn. Hoeveel olympische zwembaden kan hij vullen?;162 zwembaden;foto;media/kopduel/antwoord/water.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/fcsb.png;Hoeveel toeschouwers passen er maximaal in de Arena Națională?;55634;foto;media/kopduel/antwoord/fcsb.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/rkc.png;Ik heb dit winkelwagentje samengesteld in de fanshop van RKC. Wat ben ik kwijt?;294,45 euro;foto;media/kopduel/antwoord/rkc.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel euro ben ik in één seizoen kwijt aan thuiswedstrijden van RKC als ik een seizoenskaart aanschaf en elke wedstrijd 3 bier drink?;637 euro;foto;media/kopduel/antwoord/rkc2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/boeka.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;4,45 km;foto;media/kopduel/antwoord/boeka.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel minuten heeft Stijn Spierings voor RKC gespeeld?;3600 minuten;foto;media/kopduel/antwoord/stijn.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/tape.png;Hoeveel volledige wedstrijden gaat deze rol tape mee?;10 wedstrijden;foto;media/kopduel/antwoord/tape.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Ik laat Domino's genoeg medium pizza's shoarma bezorgen, zodat ik het hele veld van RKC kan bedekken. Wat kost mij dit?;2.034.915,45 euro;foto;media/kopduel/antwoord/pizza.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/poortje.png;Wanneer moet de eerste toeschouwer het stadion betreden?;26 november om 08:10;foto;media/kopduel/antwoord/poortje.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel clubdoelpunten heeft Gheorghe Hagi in zijn totale carrière?;136;foto;media/kopduel/antwoord/hagi.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/spa.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;499 km;foto;media/kopduel/antwoord/spa.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/kina.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;4434 km;foto;media/kopduel/antwoord/kina.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel wedstrijden heeft Tyreece Campbell voor Charlton Atletic gespeeld? ;189;foto;media/kopduel/antwoord/camp.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel wedstrijden heeft Tristan Crama voor Millwall gespeeld?;75;foto;media/kopduel/antwoord/drama.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel wedstrijden heeft Joey Kooij gefloten?;354;foto;media/kopduel/antwoord/kooij.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;In welk jaar is Charlton Atletic opgericht?;1905;foto;media/kopduel/antwoord/opr5.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel interlands heeft Mikel Arteta gespeeld?;0;foto;media/kopduel/antwoord/arteta.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoe lang is Chris Lokesa volgens de Pro League?;185 cm;foto;media/kopduel/antwoord/lokesa.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/romig.png;Ik wil het hele veld van de kuip bedekken met 1 cm Jumbo Mayonaise Romig. Hoeveel kost dit me?;49.431,15;foto;media/kopduel/antwoord/romig.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel zou het kosten als ik naar elke awayday van rkc van dit seizoen met het OV was gegaan? ;880,37 euro;foto;media/kopduel/antwoord/rkc3.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Iedere thuiswedstrijd in de KKD overtreed ik de regels en word ik er uit gezet. Hoe veel ben ik in totaal kwijt aan boetes?;34850;foto;media/kopduel/antwoord/rkc4.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/engfra.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;348 km;foto;media/kopduel/antwoord/engfra.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/arg.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;12,8 km;foto;media/kopduel/antwoord/arg.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel minuten heeft Brian Brobbey op het WK gespeeld?;225 minuten;foto;media/kopduel/antwoord/brob.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;foto;media/kopduel/vraag/schoen.png;Welke schoenmaat is deze schoen?;Maat 885;foto;media/kopduel/antwoord/schoen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Hoeveel liter Euro 95 kan ik in Roemenië meer halen dan in Nederland, wanneer ik de WK beker zou omsmelten?;44283 liter;foto;media/kopduel/antwoord/benzine.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;1;tekst;;Op basis van een gemiddeld uitsupporters aantal van 261 in 2025/2026, hoeveel kkd-seizoenen had rkc nodig om de transfer van Neymar naar PSG te kapen? (kaartje 19,40);2308 seizoenen;foto;media/kopduel/antwoord/neymar.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel doelpunten heeft Florin Tanase gemaakt voor FCSB?;106 doelpunten;foto;media/kopduel/antwoord/florin.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel doelpunten zijn er in de gehele KKD gemaakt in het seizoen 2025/2026? (inclusief play-offs);1246 doelpunten;foto;media/kopduel/antwoord/kkd.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel wedstrijden heeft Sergio Agüero voor Manchester City gespeeld?;390 wedstrijden;foto;media/kopduel/antwoord/aguero.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel wedstrijden heeft Francesco Totti voor AS Roma gespeeld?;785 wedstrijden;foto;media/kopduel/antwoord/tot.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel interlands heeft Liam van Gelderen gespeeld?;21 interlands;foto;media/kopduel/antwoord/gelderen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/aars.png;Hoeveel toeschouwers passen er maximaal in het Emirates Stadium?;60704 toeschouwers;foto;media/kopduel/antwoord/aars.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/liv.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;2,85 km;foto;media/kopduel/antwoord/liv.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel interlands heeft Juan Familia-Castillo gespeeld?;14 interlands;foto;media/kopduel/antwoord/castillo.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/denvalley.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;6,1 km;foto;media/kopduel/antwoord/denvalley.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/rkcbraun.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;378 km;foto;media/kopduel/antwoord/rkcbraun.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel interlands heeft Johan Cruijff gespeeld?;48 interlands;foto;media/kopduel/antwoord/johan.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel interlands heeft Ahmed Hassan gespeeld?;162 interlands;foto;media/kopduel/antwoord/hassan.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel doelpunten heeft PSV in de Champions League gemaakt sinds 2000?;132 doelpunten;foto;media/kopduel/antwoord/2000.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;In welk jaar is Willem II opgericht?;1896;foto;media/kopduel/antwoord/opr3.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel wedstrijden heeft Willy van der Kuijlen voor PSV gespeeld?;660 wedstrijden;foto;media/kopduel/antwoord/kuil.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel interlands heeft Ahmed Touba gespeeld?;18 interlands;foto;media/kopduel/antwoord/touba.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/valley.png;Hoeveel toeschouwers passen er maximaal in The Valley?;26.875 toeschouwers;foto;media/kopduel/antwoord/valley.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/schot.png;Wat is de afstand tussen deze twee stadions hemelsbreed?;6,5 km;foto;media/kopduel/antwoord/schot.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;In welk jaar was het eerste EK?;1960;foto;media/kopduel/antwoord/opr9.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;In welk jaar is de KNVB opgericht?;1889;foto;media/kopduel/antwoord/opr10.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel minuten heeft Ritsu Doan voor PSV gespeeld?;3575 minuten;foto;media/kopduel/antwoord/doan.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel shirts verkoopt Real Madrid per jaar?;3,13 miljoen;foto;media/kopduel/antwoord/shirts.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/braun.png;Hoeveel toeschouwers passen er maximaal in het Eintracht Stadion?;23.325 toeschouwers;foto;media/kopduel/antwoord/braun.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/signal.png;Hoeveel toeschouwers passen er maximaal in het Signal Iduna Park?;81.365 toeschouwers;foto;media/kopduel/antwoord/signal.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel doelpunten heeft Ola Toivonen voor PSV gemaakt?;79 doelpunten;foto;media/kopduel/antwoord/ola.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel minuten heeft Maximiliano Romero voor PSV gespeeld?;235 minuten;foto;media/kopduel/antwoord/romero.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/duurschoen.png;Hoeveel kost deze schoen?;350 euro;foto;media/kopduel/antwoord/duurschoen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel kost de verbouwing van het Camp Nou ongeveer?;1,8 miljard;foto;media/kopduel/antwoord/verbouwing.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/feye.png;Ik wil een seizoenskaart van Feyenoord kopen in vak B. Wat kost dit?;860 euro;foto;media/kopduel/antwoord/feye.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/psv.png;Ik overwoog afgelopen week naar deze pot te gaan in dit vak. Wat kost een kaartje?;155 euro;foto;media/kopduel/antwoord/psv.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel doelpunten heeft Luuk de Jong voor Barcelona gemaakt?;7 doelpunten;foto;media/kopduel/antwoord/luuk.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel doelpunten heeft Wout Weghorst voor het Nederlands elftal gemaakt?;14 doelpunten;foto;media/kopduel/antwoord/wegworst.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;In welk jaar is FC Barcelona opgericht?;1899;foto;media/kopduel/antwoord/opr6.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel minuten heeft Cristiano Ronaldo voor Manchester United gespeeld?;26.582 minuten;foto;media/kopduel/antwoord/ronaldo2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel minuten heeft Virgil van Dijk voor het Nederlands elftal gespeeld?;8771 minuten;foto;media/kopduel/antwoord/virg.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel interlands heeft Erling Braut Haaland gespeeld?;61 interlands;foto;media/kopduel/antwoord/ling.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/den.png;Hoeveel toeschouwers passen er maximaal in The Den?;20.146 toeschouwers;foto;media/kopduel/antwoord/den.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;foto;media/kopduel/vraag/69.png;Hoeveel toeschouwers passen er maximaal in de Heinz-von-Heiden Arena?;49.000 toeschouwers;foto;media/kopduel/antwoord/69.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel wedstrijden heeft Cristiano Ronaldo voor Real Madrid gespeeld?;438 wedstrijden;foto;media/kopduel/antwoord/ronaldo.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel wedstrijden heeft Lionel Messi voor FC Barcelona gespeeld?;778 wedstrijden;foto;media/kopduel/antwoord/messi.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel minuten heeft Joël Piroe voor PSV gespeeld?;236 minuten;foto;media/kopduel/antwoord/piroe.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+kopduel;2;tekst;;Hoeveel weegt een voetbal?;410 - 450 gram;foto;media/kopduel/antwoord/bal.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/bronckhorst.png;Wie ben ik?;Giovanni van Bronckhorst;foto;media/paspoort/bronckhorst.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/clement.png;Wie ben ik?;Pelle Clement;foto;media/paspoort/clement.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/elghazi.png;Wie ben ik?;Anwar El Ghazi;foto;media/paspoort/elghazi.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/gaari.png;Wie ben ik?;Juriën Gaari;foto;media/paspoort/gaari.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/hansson.png;Wie ben ik?;Emil Hansson;foto;media/paspoort/hansson.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/krul.png;Wie ben ik?;Tim Krul;foto;media/paspoort/krul.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/lamprou.png;Wie ben ik?;Konstantinos Lamprou;foto;media/paspoort/lamprou.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/lobete.png;Wie ben ik?;Julen Lobete;foto;media/paspoort/lobete.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/man.png;Wie ben ik?;Dennis Man;foto;media/paspoort/man.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/meijers.png;Wie ben ik?;Aaron Meijers;foto;media/paspoort/meijers.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/mitroglu.png;Wie ben ik?;Konstantinos Mitroglou;foto;media/paspoort/mitroglu.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/odgaard.png;Wie ben ik?;Jens Odgaard;foto;media/paspoort/odgaard.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/olise.png;Wie ben ik?;Michael Olise;foto;media/paspoort/olise.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/pereiro.png;Wie ben ik?;Gastón Pereiro;foto;media/paspoort/pereiro.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/roemeratoe.png;Wie ben ik?;Godfried Roemeratoe;foto;media/paspoort/roemeratoe.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/ruiz.png;Wie ben ik?;Bryan Ruiz;foto;media/paspoort/ruiz.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/silva.png;Wie ben ik?;Fábio Silva;foto;media/paspoort/silva.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/tahiri.png;Wie ben ik?;Anas Tahiri;foto;media/paspoort/tahiri.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/vandewiel.png;Wie ben ik?;Gregory van de Wiel;foto;media/paspoort/vandewiel.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;1;foto;media/paspoort/zoet.png;Wie ben ik?;Jeroen Zoet;foto;media/paspoort/zoet.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/beckham.png;Wie ben ik?;David Beckham;foto;media/paspoort/beckham.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/biereth.png;Wie ben ik?;Mika Biereth;foto;media/paspoort/biereth.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/bokila.png;Wie ben ik?;Jeremy Bokila;foto;media/paspoort/bokila.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/bony.png;Wie ben ik?;Wilfried Bony;foto;media/paspoort/bony.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/boulahrouz.png;Wie ben ik?;Khalid Boulahrouz;foto;media/paspoort/boulahrouz.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/chiesa.png;Wie ben ik?;Federico Chiesa;foto;media/paspoort/chiesa.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/depaul.png;Wie ben ik?;Rodrigo De Paul;foto;media/paspoort/depaul.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/dimaria.png;Wie ben ik?;Angel Di Maria;foto;media/paspoort/dimaria.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/gnabry.png;Wie ben ik?;Serge Gnabry;foto;media/paspoort/gnabry.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/griezmann.png;Wie ben ik?;Antoine Griezmann;foto;media/paspoort/griezmann.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/gyokeres.png;Wie ben ik?;Viktor Gyökeres;foto;media/paspoort/gyokeres.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/hazard.png;Wie ben ik?;Eden Hazard;foto;media/paspoort/hazard.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/henry.png;Wie ben ik?;Thierry Henry;foto;media/paspoort/henry.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/kluivert.png;Wie ben ik?;Patrick Kluivert;foto;media/paspoort/kluivert.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/kolomuani.png;Wie ben ik?;Randal Kolo Muani;foto;media/paspoort/kolomuani.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/kroos.png;Wie ben ik?;Toni Kroos;foto;media/paspoort/kroos.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/leemans.png;Wie ben ik?;Clint Leemans;foto;media/paspoort/leemans.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/linssen.png;Wie ben ik?;Bryan Linssen;foto;media/paspoort/linssen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/misidjan.png;Wie ben ik?;Virgil Misidjan;foto;media/paspoort/misidjan.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/morata.png;Wie ben ik?;Álvaro Morata;foto;media/paspoort/morata.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/navas.png;Wie ben ik?;Keylor Navas;foto;media/paspoort/navas.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/nkunku.png;Wie ben ik?;Christopher Nkunku;foto;media/paspoort/nkunku.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/olmo.png;Wie ben ik?;Dani Olmo;foto;media/paspoort/olmo.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/oosting.png;Wie ben ik?;Thijs Oosting;foto;media/paspoort/oosting.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/pavard.png;Wie ben ik?;Benjamin Pavard;foto;media/paspoort/pavard.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/pogba.png;Wie ben ik?;Paul Pogba;foto;media/paspoort/pogba.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/rabiot.png;Wie ben ik?;Adrien Rabiot;foto;media/paspoort/rabiot.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/rodriguez.png;Wie ben ik?;James Rodríguez;foto;media/paspoort/rodriguez.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/seedorf.png;Wie ben ik?;Clarence Seedorf;foto;media/paspoort/seedorf.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+paspoort;2;foto;media/paspoort/shaqiri.png;Wie ben ik?;Xherdan Shaqiri;foto;media/paspoort/shaqiri.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Gheorghe Hagi heeft een bijnaam. Met welke voetballer wordt hij vergeleken?;Maradona (De Maradona van de Karpaten);foto;media/roemenie/hagi.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Het Roemeense elftal heeft een bijnaam. Welke Nederlandse club heeft een vergelijkbare bijnaam?;Willem II (Tricolorii);tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Wat is de hoogste positie die Roemenië ooit heeft bereikt op de FIFA/Coca-Cola wereldranglijst?;3 (1 - 8);foto;media/roemenie/hoogste.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Hoe heet de Roemeense competitie?;Superliga;foto;media/roemenie/superliga.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Welke 2 teams spelen de Eternul derby, de belangrijkste wedstrijd in Roemenië;Steaua/FCSB en Dinamo București;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Welk Roemeens team speelt dit seizoen Europees voetbal?;CS Universitatea Craiova;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Waar staat de afkorting FCSB voor?;Niks;foto;media/roemenie/niks.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Wat is de beste prestatie die een Roemeense club heeft neergezet in het Europees voetbal?;Winnen Champions League (Steaua Boekarest in 1986);foto;media/roemenie/cl.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Hoeveel van de 19 ministers van het huidige Roemeense kabinet zijn rechts volgens Gemini?;0;foto;media/roemenie/politiek.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Vul het juiste woord in: Roemenië heeft de grootste populatie ….. van Europa.;bruine beren;foto;media/roemenie/beren.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Hoeveel inwoners heeft Roemenië?;18,8 tot 19 miljoen (17 - 21 miljoen);foto;media/roemenie/roemenie.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Hoeveel liter bier drinkt een Roemeen gemiddeld per jaar?;75 tot 87 liter;foto;media/roemenie/bier.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;audio;media/roemenie/zone.mp3;Wie zingt dit nummer?;O-Zone;foto;media/roemenie/zone.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Wat is, volgens Ferry Go Go, de gemiddelde prijs voor een halve liter binnenlands bier in een restaurant in Roemenië? (euro);2,01;foto;media/roemenie/bierprijs.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Tijdens de Gay Pride in Amsterdam in 2013 zijn er 46 zakkenrollers opgepakt. Hoeveel waren er Roemeens?;43;foto;media/roemenie/rollen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;foto;media/roemenie/paleis.png;Wat maakt dit gebouw, het parlementspaleis, zo bijzonder?;Het is het grootste gebouw van Europa;foto;media/roemenie/paleis2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;foto;media/roemenie/vlag.png;Welke vlag is van Roemenië?;De middelste;foto;media/roemenie/vlag2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;1;tekst;;Wat is de hemelsbrede afstand tussen mijn huis en het stadion van FCSB?;1748,88 km (1648,88 - 1848,88);foto;media/roemenie/afstand.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Welk Roemeen heeft de hoogste marktwaarde?;Andrei Rațiu;foto;media/roemenie/meestwaardevol.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Door wie werd Roemenië uitgeschakeld op hun laatste eindtoernooi?;Nederland;foto;media/roemenie/ek.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;In welk jaar deed Roemenië voor het laatst mee aan een WK?;1998;foto;media/roemenie/wk.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;In welke league zit Roemenië bij de UEFA Nations League?;League B;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Hoeveelste staat Roemenië op de FIFA/Colca-Cola wereldranglijst?;58 (53 - 63);foto;media/roemenie/fifa.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Bij wie zat Roemenië in de poule op het EK van 2024? Noem er minstens 1.;België, Slowakije en Oekraïne;foto;media/roemenie/ek2024.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Tegen wie speelde Roemenië in 1922 hun eerste interland?;Joegoslavië;foto;media/roemenie/eerste.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Welk Roemeens team is het vaakst landskampioen geworden?;Steaua/FCSB;foto;media/roemenie/kampioen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Noem een Nederlandse speler die actief is in de Roemeense competitie;Lars Kramer, Dean Zandbergen, Adam Zaian, Kevin Nyarko of Joeri de Kamps;foto;media/roemenie/nederlanders.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Hoeveel teams telt de Roemeense competitie?;16;foto;media/roemenie/16.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Voor welke Roemeense club speelt Godfried Roemeratoe?;FC Voluntari;foto;media/roemenie/roemeratoe.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Tegen welk Nederlands team heeft FCSB voor het laatst gespeeld?;Feyenoord;foto;media/roemenie/feyenoord.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Aan welke zee grenst Roemenië?;De Zwarte Zee;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Hoe heet de Roemeense munteenheid?;Roemeense Leu;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Hoeveel inwoners heeft de stad Boekarest? Dus niet het metropoolgebied, maar alleen de stad.;1,72 miljoen (1,62 miljoen - 1,82 miljoen);foto;media/roemenie/boeka.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Welke rivier stroomt er door Boekarest?;De Dâmbovița;foto;media/roemenie/rivier.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Hoeveel buurlanden heeft Roemenië?;5 (Bulgarije, Servië, Hongarije, Oekraïne en Moldavië);foto;media/roemenie/buurlanden.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;foto;media/roemenie/kasteel.png;Hoe heet dit kasteel?;Kasteel Bran of Kasteel van Dracula;foto;media/roemenie/kasteel2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Sinds wanneer maakt Roemenië deel uit van de Europese Unie?;1-jan-07;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Hoeveel procent van de Roemeense bevolking is moslim?;0,40%;foto;media/roemenie/moslim.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;1 euro is gelijk aan ….. Roemeense leu;5,35;foto;media/roemenie/geld.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Wat is de Nederlandse vertaling van 'Vă rog'?;Alsjeblieft;foto;media/roemenie/alsje.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Wat is de Nederlandse vertaling van 'Bună ziua'?;Hallo, goedendag of goedemiddag;foto;media/roemenie/hallo.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Noem een Roemeens automerk;Dacia;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Hoeveel kost een 72-uur geldende Tourist Travel Card?;40 RON, ongeveer 7,50;foto;media/roemenie/ov.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Wat is, op voetbal na, de populairste sport in Roemenië?;Handbal;foto;media/roemenie/handbal.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Noem een Roemeens biermerk dat NIET op tafel staat;Ursus, Timișoreana , Bergenbier, Ciuc, Silva etc.;foto;media/roemenie/bier2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Welke fictieve vampier komt uit Roemenië?;Dracula;foto;media/roemenie/dracula.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Wat is de hoogste berg in Roemenië?;De Moldoveanu;foto;media/roemenie/moldo.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Noem een Roemeense luchtvaartmaatschappij;TAROM, Dan Air, Animawings of Carpatair;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Wie is de president van Roemenië?;Nicusor Dan;foto;media/roemenie/dan.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+roemenie;2;tekst;;Hoe vaak past Nederland qua oppervlakte in Roemenië;6 keer;foto;media/roemenie/passen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/2.mp3;Wie hoor je in dit interview?;Jordy de Wijs;video;media/video/antwoord/2.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/4.mp3;Wie hoor je in dit interview?;Gennaro Gattuso;video;media/video/antwoord/4.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/8.mp3;Wie hoor je in dit interview?;Harry Kane;video;media/video/antwoord/8.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/9.mp3;Wie hoor je in dit interview?;Theo Janssen;video;media/video/antwoord/9.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/12.mp3;Van welk land was dit de goaltune op het WK?;Spanje;video;media/video/antwoord/12.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/13.mp3;Van welk land was dit de goaltune op het WK?;Zwitserland;video;media/video/antwoord/13.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/16.mp3;Van welk land was dit de goaltune op het WK?;Frankrijk;video;media/video/antwoord/16.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/19.mp3;Van welk land was dit de goaltune op het WK?;Argentinië;video;media/video/antwoord/19.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/21.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Getafe;video;media/video/antwoord/21.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/25.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Genk;video;media/video/antwoord/25.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/27.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Real Madrid;video;media/video/antwoord/27.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;audio;media/video/vraag/30.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Olympique Lyon;video;media/video/antwoord/30.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;video;media/video/vraag/33.mp4;Wat is er bijzonder aan dit doelpunt?;Het heeft de puskas award gewonnen, terwijl het niet eens doelpunt van de maand was;foto;media/video/antwoord/33.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;video;media/video/vraag/36.mp4;Hoe loopt het filmpje af?;De keeper redt en het wordt een corner;video;media/video/antwoord/36.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;video;media/video/vraag/40.mp4;Hoe loopt het filmpje af?;Karius redt de bal;video;media/video/antwoord/40.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;video;media/video/vraag/42.mp4;Hoe loopt het filmpje af?;Hans van Breukelen hoekt de supporter;video;media/video/antwoord/42.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;video;media/video/vraag/43.mp4;Hoe loopt het filmpje af?;Louis van Gaal doet de schwalbe na;video;media/video/antwoord/43.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;video;media/video/vraag/45.mp4;Met wat voor scheldwoord sluit Gertjan Verbeek dit filmpje af?;Jan Doedel;video;media/video/antwoord/45.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;video;media/video/vraag/47.mp4;Peersman beweert de bal te raken, maar heeft hij gelijk?;Nee, je zou deze rode kaart opzich wel kunnen geven;video;media/video/antwoord/47.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;1;video;media/video/vraag/50.mp4;Naar welke club gaat mevrouw liever?;FC Dordrecht;video;media/video/antwoord/50.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/1.mp3;Wie hoor je in dit interview?;Wout Weghorst;video;media/video/antwoord/1.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/3.mp3;Wie hoor je in dit interview?;José Mourinho;video;media/video/antwoord/3.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/5.mp3;Wie hoor je in dit interview?;Foppe de Haan;video;media/video/antwoord/5.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/6.mp3;Wie hoor je in dit interview?;Ryan Flamingo;video;media/video/antwoord/6.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/7.mp3;Wie hoor je in dit interview?;Teun Koopmeiners;video;media/video/antwoord/7.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/10.mp3;Wie hoor je in dit interview?;Henk Fraser;video;media/video/antwoord/10.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/11.mp3;Van welk land was dit de goaltune op het WK?;De Verenigde Staten;video;media/video/antwoord/11.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/14.mp3;Van welk land was dit de goaltune op het WK?;Saoedi-Arabië;video;media/video/antwoord/14.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/15.mp3;Van welk land was dit de goaltune op het WK?;Uruguay;video;media/video/antwoord/15.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/17.mp3;Van welk land was dit de goaltune op het WK?;Duitsland;video;media/video/antwoord/17.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/18.mp3;Van welk land was dit de goaltune op het WK?;Schotland;video;media/video/antwoord/18.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/20.mp3;Van welk land was dit de goaltune op het WK?;Engeland;video;media/video/antwoord/20.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/22.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Argentinië;video;media/video/antwoord/22.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/23.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Chelsea;video;media/video/antwoord/23.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/24.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Argentinië;video;media/video/antwoord/24.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/26.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Leicester;video;media/video/antwoord/26.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/28.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Barcelona;video;media/video/antwoord/28.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;audio;media/video/vraag/29.mp3;Wie was in deze wedstrijd de tegenstander van het scorende team?;Shakhtar Donetsk;video;media/video/antwoord/29.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/31.mp4;Wat is er aan de hand?;De bal gaat naast het goal;video;media/video/antwoord/31.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/32.mp4;Waarom haalt Gertjan Verbeek zijn team van het veld af?;Zijn keeper krijgt een rode kaart nadat hij een supporter een paar trappen geeft;video;media/video/antwoord/32.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/34.mp4;Wat gebeurt er verder?;De bal gaat via de rode strandbal in de goal;video;media/video/antwoord/34.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/35.mp4;Hoe loopt het filmpje af?;Torres schiet de bal naast;video;media/video/antwoord/35.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
 video_audio;2;video;media/video/vraag/37.mp4;Hoe loopt het filmpje af?;Tannane krijgt 2x geel en dus rood;video;media/video/antwoord/37.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
 video_audio;2;video;media/video/vraag/38.mp4;Hoe loopt het filmpje af?;Boëtius krijgt geel voor de overtreding en daarna geel voor cynisch klappen, dus rood;video;media/video/antwoord/38.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-foto;2;video;media/video/vraag/39.mp4;Hoe loopt het filmpje af?;Zerrouki krijgt rood voor een slaande beweging;video;media/video/antwoord/39.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-foto;1;video;media/video/vraag/40.mp4;Hoe loopt het filmpje af?;Karius redt de bal;video;media/video/antwoord/40.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-algemeen;2;video;media/video/vraag/41.mp4;Waarom geeft de scheidsrechter een rode kaart?;Hij wordt omver gelopen, waarna hij de speler probeert te trappen;video;media/video/antwoord/41.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-algemeen;1;video;media/video/vraag/42.mp4;Hoe loopt het filmpje af?;Hans van Breukelen hoekt de supporter;video;media/video/antwoord/42.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-paspoort;1;video;media/video/vraag/43.mp4;Hoe loopt het filmpje af?;Louis van Gaal doet de schwalbe na;video;media/video/antwoord/43.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-paspoort;2;video;media/video/vraag/44.mp4;Hoe loopt het filmpje af?;Maicon draait de bal in één keer het doel in;video;media/video/antwoord/44.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-waarde;1;video;media/video/vraag/45.mp4;Met wat voor scheldwoord sluit Gertjan Verbeek dit filmpje af?;Jan Doedel;video;media/video/antwoord/45.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-waarde;2;video;media/video/vraag/46.mp4;Welke wedstrijd mist Guidette door zijn domme rode kaart?;PSV - Feyenoord;video;media/video/antwoord/46.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-kopduel;1;video;media/video/vraag/47.mp4;Peersman beweert de bal te raken, maar heeft hij gelijk?;Nee, je zou deze rode kaart opzich wel kunnen geven;video;media/video/antwoord/47.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-kopduel;2;video;media/video/vraag/48.mp4;Wat is de beslissing van de scheidsrechter?;Vrije trap voor VVV;video;media/video/antwoord/48.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-roemenie;2;video;media/video/vraag/49.mp4;Hoe begint deze wedstrijd?;Met de snelst gegeven penalty in de Eredivisie;video;media/video/antwoord/49.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
-roemenie;1;video;media/video/vraag/50.mp4;Naar welke club gaat mevrouw liever?;FC Dordrecht;video;media/video/antwoord/50.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/39.mp4;Hoe loopt het filmpje af?;Zerrouki krijgt rood voor een slaande beweging;video;media/video/antwoord/39.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/41.mp4;Waarom geeft de scheidsrechter een rode kaart?;Hij wordt omver gelopen, waarna hij de speler probeert te trappen;video;media/video/antwoord/41.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/44.mp4;Hoe loopt het filmpje af?;Maicon draait de bal in één keer het doel in;video;media/video/antwoord/44.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/46.mp4;Welke wedstrijd mist Guidette door zijn domme rode kaart?;PSV - Feyenoord;video;media/video/antwoord/46.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/48.mp4;Wat is de beslissing van de scheidsrechter?;Vrije trap voor VVV;video;media/video/antwoord/48.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+video_audio;2;video;media/video/vraag/49.mp4;Hoe begint deze wedstrijd?;Met de snelst gegeven penalty in de Eredivisie;video;media/video/antwoord/49.mp4;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/mazyani.png;Hoeveel ben ik waard? ;400.000 (360.000 - 440.000);foto;media/marktwaarde/vraag/mazyani.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/til.png;Hoeveel ben ik waard? ;15.000.000 (13.500.00 - 16.500.000);foto;media/marktwaarde/vraag/til.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/man.png;Hoeveel ben ik waard? ;12.000.000 (10.800.00 - 13.200.000);foto;media/marktwaarde/vraag/man.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/kvara.png;Hoeveel ben ik waard? ;140.000.000 (126.000.000 - 154.000.000);foto;media/marktwaarde/vraag/kvara.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/watkins.png;Hoeveel ben ik waard? ;25.000.000 (22.500.00 - 27.500.000);foto;media/marktwaarde/vraag/watkins.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/gyokeres.png;Hoeveel ben ik waard? ;55.000.000 (49.500.000 - 60.500.000);foto;media/marktwaarde/vraag/gyokeres.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/bruyne.png;Hoeveel ben ik waard? ;8.000.000 (7.200.000 - 8.800.000);foto;media/marktwaarde/vraag/bruyne.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/pedri.png;Hoeveel ben ik waard? ;150.000.000 (135.000.000 - 165.000.000);foto;media/marktwaarde/vraag/pedri.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/jacquet.png;Hoeveel ben ik waard? ;65.000.000 (58.500.000 - 71.500.000);foto;media/marktwaarde/vraag/jacquet.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/guler.png;Hoeveel ben ik waard? ;100.000.000 (90.000.000 - 110.000.000);foto;media/marktwaarde/vraag/guler.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/eldor.png;Hoeveel ben ik waard? ;7.000.000 (6.300.000 - 7.700.000);foto;media/marktwaarde/vraag/eldor.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/landen1.png;Welke selectie is het meeste waard?;Ivoorkust;foto;media/marktwaarde/antwoord/landen1.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/landen2.png;Welke selectie is het meeste waard?;Portugal;foto;media/marktwaarde/antwoord/landen2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/transfers4.png;Welke transfer was het duurst?;Ahmed Touba;foto;media/marktwaarde/antwoord/transfers4.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/transfers5.png;Welke transfer was het duurst?;Philipp Max;foto;media/marktwaarde/antwoord/transfers5.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/transfers8.png;Welke transfer was het duurst?;Camiel Neghli;foto;media/marktwaarde/antwoord/transfers8.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/transfers9.png;Welke transfer was het duurst?;Arjen Robben;foto;media/marktwaarde/antwoord/transfers9.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;foto;media/marktwaarde/vraag/wk2.png;Welke WK selectie was het meeste waard?;Spanje;foto;media/marktwaarde/antwoord/wk2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;tekst;;Wat is de marktwaarde van de gehele selectie van Eintracht Braunschweig?;20,98 miljoen (18,98 miljoen - 22,98 miljoen);foto;media/marktwaarde/antwoord/braunschweig.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;tekst;;Wat is de marktwaarde van de gehele selectie van FCSB?;24,4 miljoen (21,96 miljoen - 26,84 miljoen);foto;media/marktwaarde/antwoord/fcsb.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;tekst;;Wat is de marktwaarde van de gehele selectie van PSV?;306,75 miljoen (276,08 miljoen - 337,43 miljoen);foto;media/marktwaarde/antwoord/psv.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;1;tekst;;Wat is de marktwaarde van de gehele selectie van Charlton Atletic?;45,75 miljoen (41,18 miljoen - 50,33 miljoen);foto;media/marktwaarde/antwoord/charlton.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/schiks.png;Hoeveel ben ik waard? ;500.000 (450.000 - 550.000);foto;media/marktwaarde/vraag/schiks.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/flamingo.png;Hoeveel ben ik waard? ;12.000.000 (10.800.00 - 13.200.000);foto;media/marktwaarde/vraag/flamingo.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/mokio.png;Hoeveel ben ik waard? ;15.000.000 (13.500.00 - 16.500.000);foto;media/marktwaarde/vraag/mokio.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/blokzijl.png;Hoeveel ben ik waard? ;4.000.000 (3.600.00 - 4.400.000);foto;media/marktwaarde/vraag/blokzijl.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/koeman.png;Hoeveel ben ik waard? ;700.000 (630.000 - 770.000);foto;media/marktwaarde/vraag/koeman.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/lang.png;Hoeveel ben ik waard? ;20.000.000 (18.000.000 - 22.000.000);foto;media/marktwaarde/vraag/lang.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/malen.png;Hoeveel ben ik waard? ;55.000.000 (49.500.000 - 60.500.00);foto;media/marktwaarde/vraag/malen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/maatsen.png;Hoeveel ben ik waard? ;35.000.000 (31.500.000 - 38.500.00);foto;media/marktwaarde/vraag/maatsen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/kubo.png;Hoeveel ben ik waard? ;20.000.000 (18.000.000 - 22.000.000);foto;media/marktwaarde/vraag/kubo.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/bruno.png;Hoeveel ben ik waard? ;75.000.000 (67.500.00 - 82.500.000);foto;media/marktwaarde/vraag/bruno.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/godts.png;Hoeveel ben ik waard? ;40.000.000 (36.000.000 - 44.000.000);foto;media/marktwaarde/vraag/godts.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/donna.png;Hoeveel ben ik waard? ;45.000.000 (40.500.00 - 49.500.000);foto;media/marktwaarde/vraag/donna.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/yamal.png;Hoeveel ben ik waard? ;220.000.000 (198.000.000 - 242.000.000);foto;media/marktwaarde/vraag/yamal.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/frenkie.png;Hoeveel ben ik waard? ;25.000.000 (22.500.000 - 27.500.000);foto;media/marktwaarde/vraag/frenkie.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/landen3.png;Welke selectie is het meeste waard?;Kroatië;foto;media/marktwaarde/antwoord/landen3.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/landen4.png;Welke selectie is het meeste waard?;Zwitserland;foto;media/marktwaarde/antwoord/landen4.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/landen5.png;Welke selectie is het meeste waard?;Zweden;foto;media/marktwaarde/antwoord/landen5.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/transfers1.png;Welke transfer was het duurst?;Virgil van Dijk;foto;media/marktwaarde/antwoord/transfers1.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/transfers2.png;Welke transfer was het duurst?;Moussa Diaby;foto;media/marktwaarde/antwoord/transfers2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/transfers3.png;Welke transfer was het duurst?;Steven Berghuis;foto;media/marktwaarde/antwoord/transfers3.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/transfers6.png;Welke transfer was het duurst?;Neymar;foto;media/marktwaarde/antwoord/transfers6.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/transfers7.png;Welke transfer was het duurst?;Matthijs de Ligt (2019);foto;media/marktwaarde/antwoord/transfers7.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/transfers10.png;Welke transfer was het duurst?;Dani Alves;foto;media/marktwaarde/antwoord/transfers10.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;foto;media/marktwaarde/vraag/wk1.png;Welke WK selectie was het meeste waard?;Spanje;foto;media/marktwaarde/antwoord/wk1.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;tekst;;Wat is de marktwaarde van de gehele Premier League?;14,11 miljard (12,7 miljard - 15,52 miljard);foto;media/marktwaarde/antwoord/premierleague.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;tekst;;Wat is de marktwaarde van de gehele selectie van RKC Waalwijk?;8,1 miljoen (7,29 miljoen - 8,91 miljoen);foto;media/marktwaarde/antwoord/rkc.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;tekst;;Wat is de marktwaarde van de gehele selectie van Millwall?;88,05 miljoen (79,25 miljoen - 96,86 miljoen);foto;media/marktwaarde/antwoord/millwall.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+waarde;2;tekst;;Wat is de marktwaarde van de gehele selectie van Hannover 96?;31,6 miljoen (28,44 miljoen - 34,76 miljoen);foto;media/marktwaarde/antwoord/hannover.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Hoeveel wedstrijden heb ik afgelopen WK live gekeken?;66;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Noem 6 van de 8 kwartfinalisten van afgelopen WK;Frankrijk, Marokko, Spanje, België, Noorwegen, Engeland, Argentinië en Zwitserland;foto;media/wk/kwart.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Wat was de uitslag van de troostfinale van afgelopen WK?;4-6;foto;media/wk/troost.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Spanje heeft afgelopen WK slechts één tegengoal gekregen. Wie scoorde dit doelpunt?;Charles de Ketelaere;foto;media/wk/ketel.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Hoelang duurde de rust van de WK finale exact?;27 minuten en 23 seconden;foto;media/wk/show.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Wat is het enige land dat afgelopen WK niet gescoord heeft?;Panama;foto;media/wk/panama.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Noem een dier waarop een van de mascottes van het afgelopen WK was gebaseerd.;Eland, jaguar of zeearend;foto;media/wk/mascot.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Wat was de naam van de bal die afgelopen WK gebruikt is?;Adidas Trionda;foto;media/wk/bal.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Welk land had afgelopen WK gemiddeld het meeste balbezit?;Turkije (66%);foto;media/wk/balbezit.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Er gaat een verhaal rond dat India om een bizarre reden zichzelf heeft afgemeld voor het WK van 1950. Wat was de reden?;Ze mochten niet op blote voeten spelen.;foto;media/wk/india.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Wat voor soort dier voorspelde in 2010 alle WK-wedstrijden van Duitsland EN de finale correct?;Paul de Octopus;foto;media/wk/paul.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Hoe heette de bal waarmee het WK in 2010 gespeeld is, die bekend staat om zijn zwabber?;Adidas Jabulani;foto;media/wk/jabu.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;foto;media/wk/wieowie.png;Welk land ontbreekt er op de foto?;Uruguay;foto;media/wk/uaregay.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Nederland is de WK finale van 2010 uiteindelijk met 10 man geëindigd, nadat een speler 2x geel kreeg. Wie was deze speler?;John Heitinga;foto;media/wk/smeerjein.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;foto;media/wk/beker.png;Wat is het totaalgewicht van de WK-beker?;6,175 kg;foto;media/wk/zwaar.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Hoeveel doelpunten zijn er gevallen in de doelpuntrijkste WK-wedstrijd ooit?;12 doelpunten;foto;media/wk/12.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;In welk land werd voor de eerste keer gebruik gemaakt van de VAR op een WK?;Rusland;foto;media/wk/poetin.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Wat is de beste WK prestatie van de Belgische gouden generatie?;3e plaats;foto;media/wk/belg.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;foto;media/wk/knaan.png;Uit welk land is K'Naan afkomstig, bekend van Wavin' Flag?;Somalië;foto;media/wk/som.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;audio;media/wk/one.mp3;Van welk WK was dit nummer? Benoem het land en het jaartal.;WK 2014 in Brazilië;foto;media/wk/one2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;audio;media/wk/hayya.mp3;Wat betekent 'Hayya hayya'?;Kom op, laten we gaan of schiet op;foto;media/wk/komop.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;tekst;;Aan wie gaf Nigel de Jong in de WK finale van 2010 een karatetrap?;Xabi Alonso;foto;media/wk/alonso.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;foto;media/wk/2010v.png;Wie mist er in deze bracket van 2010?;Slowakije;foto;media/wk/2010.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;1;foto;media/wk/2022v.png;Wie mist er in deze bracket van 2022?;Verenigde Staten;foto;media/wk/2022.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Wie scoorde het enige doelpunt in de WK finale van 2026?;Ferran Torres;foto;media/wk/torres.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Welk land won er afgelopen WK in de RO32 van Duitsland met penalty's?;Paraguay;foto;media/wk/para.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Welk land uit Afrika debuteerde afgelopen WK?;Kaapverdië;foto;media/wk/kaap.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Noem een Nederlander die zijn penalty scoorde tegen Marokko;Koopmeiners of Weghorst;foto;media/wk/pingel.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Hoeveel wedstrijden zijn afgelopen WK beslist met een penalty shootout?;4;foto;media/wk/pingel2.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Hoeveel assists had Olise afgelopen WK?;7;foto;media/wk/assist.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Hoeveel doelpunten heeft Mbappe gemaakt afgelopen WK?;10;foto;media/wk/doelp.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Hoeveel hattricks zijn er afgelopen WK gemaakt?;4;foto;media/wk/hatt.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Hoeveel doelpunten zijn er in totaal gemaakt afgelopen WK?;308;foto;media/wk/aantal.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Wat was de uitslag van de openingswedstrijd van afgelopen WK?;2 - 0;foto;media/wk/20.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Noem een van de speelsteden van de openingswedstrijden van afgelopen WK;Mexico-Stad, Toronto of Los Angeles;tekst;;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Hoeveel wedstrijden zijn er in totaal meer gespeeld afgelopen WK dan tijdens het WK in 2022?;40;foto;media/wk/40.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Welke Amerikaanse tv-zender had de rechten van de WK-wedstrijden?;FOX of Telemundo;foto;media/wk/fox.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Hoeveel speelsteden waren er afgelopen WK in totaal?;16;foto;media/wk/16.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Hoeveel wedstrijden eindigden/stonden 0-0 na 90 minuten afgelopen WK?;9;foto;media/wk/00.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Op hoeveel meter boven zeeniveau ligt het Aztekenstadion?;2240 meter;foto;media/wk/2240.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Van wie nam Mbappe de WK-topscoorders titel over na twee keer te scoren in de troostfinale?;Lionel Messi;foto;media/wk/overnemen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Noem een persoon die zowel als spelers als als bondscoach het WK heeft gewonnen;Mário Zagallo, Franz Beckenbauer of Didier Deschamps;foto;media/wk/personen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Noem iemand die een penalty miste tegen Argentinië in de kwartfinale van het WK 2022;Virgil van Dijk of Steven Berghuis;foto;media/wk/osso.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Wat is het enige land dat nog nooit een WK gemist heeft?;Brazilië;foto;media/wk/meedoen.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Welk land heeft het vaakst in de WK finale gestaan?;Duitsland;foto;media/wk/duitsers.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Wie is de speler met de meeste WK wedstrijden?;Lionel Messi;foto;media/wk/messi.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Wie won de gouden bal voor beste speler van het WK in 2018?;Luka Modrić ;foto;media/wk/luka.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Wie won de gouden bal voor beste speler van het WK in 2010?;Diego Forlán;foto;media/wk/forlan.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Wat was voor Curaçao het kleinste land dat ooit meedeed aan een WK?;Ijsland in 2018;foto;media/wk/ijs.png;Deel 3 slokken uit;Neem 3 slokken;NEE
+wk;2;tekst;;Wie won de troostfinale op het WK van 2022?;Kroatië;foto;media/wk/kroatie.png;Deel 3 slokken uit;Neem 3 slokken;NEE
