@@ -1,4 +1,4 @@
-/* Ganzenbord Boekarest — style.css (v9) */
+/* Ganzenbord Boekarest — style.css (v10) */
 :root {
   --bg: #070d09;
   --gold: #f59e0b;
@@ -957,46 +957,7 @@ html, body {
    v7 TOEVOEGINGEN
    ===================================================== */
 
-/* Subtiele melding bij terugkaatsen van vak 63 */
-.tv-bounce-note {
-  position: absolute;
-  top: 26px;
-  left: calc((100% - 241px) / 2);
-  transform: translateX(-50%);
-  z-index: 380;
-  background: rgba(0, 0, 0, 0.82);
-  border: 2px solid var(--gold);
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 12px;
-  font-weight: 800;
-  font-size: 1rem;
-  white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
-  pointer-events: none;
-}
-
-/* Scheids: kaart staat in beeld */
-.ref-card-bar {
-  position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  max-width: 476px;
-  margin: 0 auto;
-  z-index: 1600;
-  background: #111827;
-  border: 2px solid var(--gold);
-  border-radius: 14px;
-  padding: 10px 12px;
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 0.85rem;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
-}
+/* (v10: de kleine terugkaats-melding en de kaartbalk van de scheids zijn vervangen, zie onderaan) */
 /* =====================================================
    v8 TOEVOEGINGEN
    ===================================================== */
@@ -1166,3 +1127,200 @@ html, body {
 .tile.dir-left .tile-dir  { left: calc(-15px - var(--gap) / 2);  top: 50%; transform: translateY(-50%); }
 .tile.dir-down .tile-dir  { bottom: calc(-15px - var(--gap) / 2); left: 50%; transform: translateX(-50%); }
 .tile.dir-up .tile-dir    { top: calc(-15px - var(--gap) / 2);    left: 50%; transform: translateX(-50%); }
+/* =====================================================
+   v10 TOEVOEGINGEN
+   (staat onderaan, zodat deze regels de oudere overschrijven)
+   ===================================================== */
+
+/* ---------- Rechterbalk: nooit scrollbaar ----------
+   Alle maten in de balk zijn in "em" en schalen mee met --sb-scale.
+   fitSidebar() in app.js maakt die waarde kleiner tot alles precies past. */
+.tv-sidebar {
+  --sb-scale: 1;
+  font-size: calc(16px * var(--sb-scale));
+  overflow: hidden;
+  gap: 0.42em;
+  padding: 0.6em;
+}
+.tv-sidebar > * { flex: 0 0 auto; }
+.tv-sidebar .sidebar-title { font-size: 0.78em; }
+
+/* Stand: spelers netjes onder elkaar, nooit scrollen */
+.tv-sidebar .leaderboard-list {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+  gap: 0.32em;
+}
+.tv-sidebar .lb-card {
+  padding: 0.36em 0.5em;
+  gap: 0.45em;
+  border-radius: 0.6em;
+}
+.tv-sidebar .lb-avatar { width: 2em; height: 2em; }
+.tv-sidebar .lb-info { min-width: 0; }
+.tv-sidebar .lb-top { font-size: 0.82em; gap: 0.3em; }
+.tv-sidebar .lb-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tv-sidebar .rank-pill { font-size: 0.84em; flex-shrink: 0; }
+.tv-sidebar .lb-sub {
+  font-size: 0.68em;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  justify-content: space-between;
+  gap: 0.3em;
+  margin-top: 0.1em;
+}
+.tv-sidebar .lb-badges { display: inline-flex; align-items: center; gap: 0.3em; flex-shrink: 0; }
+.tv-sidebar .lb-sub .var-pill-on,
+.tv-sidebar .lb-sub .var-pill-off,
+.tv-sidebar .lb-sub .manual-pill,
+.tv-sidebar .lb-sub .offline-pill { font-size: 0.9em; }
+.tv-sidebar .turn-tag { font-size: 0.6em; margin-top: 0.2em; }
+
+/* Categorieën + regels: één blok waar de dobbelsteen overheen kan schuiven */
+.tv-sidebar .sidebar-info {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42em;
+}
+.tv-sidebar .sidebar-subtitle { font-size: 0.72em; margin-top: 0.1em; }
+.tv-sidebar .cat-legend {
+  font-size: 0.66em;
+  gap: 0.25em 0.4em;
+  padding: 0.5em;
+  border-radius: 0.6em;
+}
+.tv-sidebar .cat-legend span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-sidebar .sidebar-rules-box {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+  font-size: 0.64em;
+  line-height: 1.3;
+  padding: 0.5em 0.6em;
+  border-radius: 0.6em;
+}
+.tv-sidebar .sidebar-footer { font-size: 0.72em; opacity: 0.75; text-align: center; }
+
+/* Dobbelsteen: schuift tijdelijk óver de categorieën en regels heen (niets verspringt) */
+.tv-sidebar .sidebar-dice-box {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  margin: 0;
+  background: #0b111d;
+  border: 3px solid var(--gold);
+  border-radius: 12px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(0,0,0,0.6);
+}
+.tv-sidebar .sidebar-dice-scene { width: 140px; height: 140px; margin: 0 auto; flex-shrink: 0; }
+.dice-box-name { font-weight: 900; font-size: 1.15rem; text-align: center; line-height: 1.2; }
+.dice-box-status { font-size: 0.95rem; font-weight: 800; color: var(--gold); text-align: center; line-height: 1.25; }
+.dice-skip-icon { display: none; font-size: 4.5rem; line-height: 1; }
+.sidebar-dice-box.skip-mode .dice-skip-icon { display: block; }
+.sidebar-dice-box.skip-mode .sidebar-dice-scene { display: none; }
+
+/* ---------- Vakjes: nummer en plaatje in het midden ---------- */
+.tile {
+  justify-content: center;
+  padding: 4px;
+}
+.tile-head {
+  width: auto;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0;
+}
+/* Staat er een pion op het vakje? Dan valt het naamlabel weg achter de pion (nummer blijft zichtbaar) */
+.tile.occupied .tile-name { visibility: hidden; }
+/* Nummer en plaatje schalen mee met de breedte én hoogte van een vakje,
+   zodat ze op elk tabletformaat binnen het vakje blijven.
+   (bord = 9 x 7 vakjes; 413px en 140px = randen + tussenruimte + rechterbalk) */
+#board-grid {
+  --tile-w: calc((100vw - 413px) / 9);
+  --tile-h: calc((100vh - 140px) / 7);
+}
+.tile .tile-num {
+  font-size: clamp(1rem, min(calc(var(--tile-h) * 0.36), calc((var(--tile-w) - 18px) / 2.35)), 2.6rem);
+}
+.tile .tile-icon {
+  font-size: clamp(0.95rem, min(calc(var(--tile-h) * 0.33), calc((var(--tile-w) - 18px) / 2.55)), 2.4rem);
+}
+
+/* ---------- Kopduel: één korte uitslag ---------- */
+.res-summary {
+  flex: 1 1 100%;
+  max-width: 100%;
+  background: rgba(245, 158, 11, 0.18);
+  border: 3px solid var(--gold);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #fde68a;
+  text-align: center;
+}
+
+/* ---------- Teruggekaatst van de kantine: groot in beeld ---------- */
+.tv-bounce-overlay {
+  position: absolute;
+  inset: 14px 255px 14px 14px;
+  z-index: 355;
+  border-radius: 14px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 30px;
+  background: rgba(120, 53, 15, 0.96);
+  border: 6px solid var(--gold);
+  color: #fff;
+}
+.tv-bounce-overlay .bounce-icon { font-size: 5rem; line-height: 1; }
+#tv-bounce-title { font-size: 2.6rem; font-weight: 900; }
+#tv-bounce-sub { font-size: 1.5rem; font-weight: 800; opacity: 0.95; }
+.bounce-drink {
+  font-size: 3.4rem;
+  font-weight: 900;
+  color: #fde047;
+  background: rgba(0,0,0,0.3);
+  padding: 10px 28px;
+  border-radius: 16px;
+  letter-spacing: 1px;
+}
+
+/* ---------- Scheids: balk met dingen die op de TV staan (kaart / terugkaatsen) ---------- */
+.ref-notice-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-width: 476px;
+  margin: 0 auto;
+  z-index: 1600;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+.ref-notice-row {
+  background: #111827;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}

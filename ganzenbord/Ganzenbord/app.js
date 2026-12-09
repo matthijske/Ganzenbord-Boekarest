@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
-   GANZENBORD BOEKAREST — app.js (v9)
+   GANZENBORD BOEKAREST — app.js (v10)
    Eén script voor drie rollen:
    - TV / tablet : de "host". Houdt de volledige spelstatus bij.
    - Scheids     : client. Stuurt beslissingen naar de TV.
@@ -24,6 +24,8 @@ const SAVE_MAX_AGE_MS = 12 * 3600 * 1000;
 const STORAGE_TV = 'gzb_tv_state_v6';
 const STORAGE_PLAYER = 'gzb_player_v6';
 const STORAGE_REF = 'gzb_ref_v6';
+
+const TV_DICE_SCALE = 0.8;          // grootte van de dobbelsteen in de rechterbalk van de TV
 
 const RPS_OPTIONS = {
   steen:  { icon: '✊', label: 'Steen' },
@@ -64,15 +66,15 @@ const SPECIAL_TILES = {
   1:  { type: 'start',   icon: '🛖', short: 'Dugout',        title: 'De dugout (start)', desc: 'Hier begint de wedstrijd!' },
   6:  { type: 'special', icon: '⚡', short: 'Counter -> 12', title: 'De snelle counter!', desc: 'Je snijdt door de defensie: vlieg direct door naar vak 12 én deel 3 slokken uit!', action: 'JUMP', target: 12, rule: 'Counter: door naar 12 + deel 3 slokken uit' },
   17: { type: 'special', icon: '💵', short: 'Omkoping',      title: 'Je hebt de scheids omgekocht!', desc: 'Een envelopje onder tafel: de scheids neemt verplicht 1 shotje en jij gaat 2 vakjes extra vooruit.', action: 'MOVE_REL', offset: 2, rule: 'Omkoping: scheids 1 shotje, jij 2 vakjes vooruit' },
-  24: { type: 'special', icon: '🍺', short: 'Kater',         title: 'Kater van zaterdagnacht!', desc: 'Kies: 1 beurt overslaan óf direct 4 slokken drinken om door te spelen!', action: 'CHOICE_KATER', rule: 'Kater: 1 beurt overslaan óf 4 slokken drinken' },
+  24: { type: 'special', icon: '🍺', short: 'Kater',         title: 'Kater van zaterdagnacht!', desc: 'Kies: 1 beurt overslaan óf direct 4 slokken drinken om door te spelen!', action: 'CHOICE_KATER', rule: 'Kater: 1 beurt overslaan óf 4 slokken' },
   31: { type: 'special', icon: '🩼', short: 'Kruisband',     title: 'Kruisbandblessure!', desc: 'Kermend op het gras: 2 wedstrijden (beurten) overslaan én trek een atje!', action: 'SKIP', turns: 2, rule: 'Kruisband: 2 beurten overslaan + atje' },
   33: { type: 'special', icon: '🫖', short: 'Lauwe thee',    title: 'Te veel thee in de rust!', desc: 'Te laat voor de 2e helft: 1 beurt overslaan én 3 slokken drinken!', action: 'SKIP', turns: 1, rule: 'Lauwe thee: 1 beurt overslaan + 3 slokken' },
-  38: { type: 'special', icon: '🤬', short: 'Kritiek',       title: 'Kritiek op de leiding!', desc: 'Steen, papier, schaar tegen de scheids! De verliezer neemt direct 3 slokken.', action: 'RPS', rule: 'Kritiek: steen-papier-schaar tegen de scheids, verliezer 3 slokken' },
+  38: { type: 'special', icon: '🤬', short: 'Kritiek',       title: 'Kritiek op de leiding!', desc: 'Steen, papier, schaar tegen de scheids! De verliezer neemt direct een shotje.', action: 'RPS', rule: 'Kritiek: steen-papier-schaar tegen de scheids, verliezer een shotje' },
   41: { type: 'special', icon: '😴', short: 'Slapende VAR',  title: 'De VAR ligt te slapen!', desc: 'Je scoort een zuivere buitenspelgoal! Vlieg door naar vak 47 én deel 2 shotjes uit!', action: 'JUMP', target: 47, rule: 'Slapende VAR: door naar 47 + deel 2 shotjes uit' },
-  46: { type: 'special', icon: '🔄', short: 'Wissel 80\'',   title: 'Tactische wissel!', desc: 'Je ruilt van plek met de speler die helemaal achteraan staat (die speler neemt 2 slokken)! Sta je zelf achteraan? Dan gebeurt er niks.', action: 'SWAP_LAST', rule: 'Wissel: ruil van plek met de laatste (die neemt 2 slokken)' },
+  46: { type: 'special', icon: '🔄', short: 'Wissel 80\'',   title: 'Tactische wissel!', desc: 'Je ruilt van plek met de speler die helemaal achteraan staat (die speler neemt 2 slokken)! Sta je zelf achteraan? Dan gebeurt er niks.', action: 'SWAP_LAST', rule: 'Wissel: ruil met de laatste (die neemt 2 slokken)' },
   52: { type: 'special', icon: '🟥', short: 'Rode kaart',    title: 'Directe rode kaart!', desc: 'Natrappen! 2 beurten schorsing én neem een shotje!', action: 'SKIP', turns: 2, rule: 'Rode kaart: 2 beurten schorsing + shotje' },
-  58: { type: 'special', icon: '💀', short: '90+4 blunder',  title: 'Gigantische blunder in 90+4!', desc: 'Eigen goal in blessuretijd: terug naar vak 18 én trek een atje!', action: 'JUMP', target: 18, rule: 'Blunder: terug naar 18 + atje' },
-  63: { type: 'finish',  icon: '🍻', short: 'Kantine',       title: 'De kantine!', desc: 'Als allereerste in de kantine: kampioen van het ganzenbord!', rule: 'Kantine: precies uitkomen = kampioen van het ganzenbord (te ver = terugkaatsen, 1 slok per vakje)' }
+  58: { type: 'special', icon: '💀', short: 'Blunder 94\'',  title: 'Gigantische blunder in minuut 94!', desc: 'Eigen goal in blessuretijd: terug naar vak 18 én trek een atje!', action: 'JUMP', target: 18, rule: 'Blunder in minuut 94: terug naar 18 + atje' },
+  63: { type: 'finish',  icon: '🍻', short: 'Kantine',       title: 'De kantine!', desc: 'Als allereerste in de kantine: Kampioen van het ganzenbord!', rule: 'Kantine: precies uitkomen = Kampioen! Te ver = terugkaatsen, 1 slok per vakje terug' }
 };
 
 const BOARD_TILES = [];
@@ -512,6 +514,15 @@ let tvWinnerName = '';
 let heartbeatTimer = null;
 let resumePhase = '';
 let activeCard = null;         // kaart die nu in beeld staat (tot de scheids hem weghaalt)
+let activeBounce = null;       // terugkaats-melding die nu in beeld staat (tot de scheids hem weghaalt)
+// Waar is de huidige beurt gebleven? Nodig om na een crash/refresh van de tablet goed verder te gaan.
+//  'board'   = speler heeft nog niet gelopen
+//  'landed'  = speler loopt/staat op zijn nieuwe vak (moveTarget), de opdracht van dat vak moet nog
+//  'kopduel' = kopduel is beslist, de gooier moet nog 1 vak verschuiven (naar moveTarget)
+//  'done'    = beurt is klaar, de volgende speler is aan de beurt
+let turnStage = 'board';
+let moveTarget = null;
+let landNoKopduel = false;
 
 // ---------------------------------------------------------------------
 // 5. TV / TABLET (HOST)
@@ -577,7 +588,7 @@ function initTV(resume, force) {
   setDisplay('fs-toggle', 'block');
 
   const legend = document.querySelector('.cat-legend');
-  if (legend) legend.innerHTML = CATEGORIES.map(c => `<span>${c.name}</span>`).join('');
+  if (legend) legend.innerHTML = CATEGORIES.map(c => `<span>${c.name}</span>`).join('') + '<span>💥 Kopduel</span>';
   renderRulesBox();
 
   buildSpiralBoard();
@@ -597,6 +608,9 @@ function initTV(resume, force) {
   updateTVLeaderboard();
   startHost(code, !!resume);
   startHeartbeat();
+  // Emoji's en lettertypes laden soms iets later: dan nog een keer passend maken.
+  setTimeout(() => fitSidebar(true), 400);
+  setTimeout(() => fitSidebar(true), 1500);
 
   loadQuestionsFromCSV().then(() => {
     if (resume) applyResumePhase();
@@ -616,9 +630,32 @@ function renderRulesBox() {
     <div class="rules-head" style="margin-top:4px;">⚖️ Regels & kaarten</div>
     <div class="rule-line">🟨 <b>Geel:</b> 5 slokken | <b>2e geel:</b> 1 beurt + atje</div>
     <div class="rule-line">🟥 <b>Rood:</b> 2 beurten + atje</div>
-    <div class="rule-line">💥 <b>Kopduel:</b> alleen de gooier verschuift: win = +1 vak, verlies = -1 vak • verliezer: shotje</div>
-    <div class="rule-line">📺 <b>VAR (1x per vraag, na de uitslag):</b> twijfel aan het juiste antwoord? Gelijk = scheids atje & VAR houden | Ongelijk = shotje & VAR kwijt</div>
+    <div class="rule-line">💥 <b>Kopduel:</b> alleen de gooier verschuift (win +1, verlies -1) • verliezer: shotje</div>
+    <div class="rule-line">📺 <b>VAR (1x per vraag, na de uitslag):</b> gelijk = scheids atje & VAR houden | ongelijk = shotje & VAR kwijt</div>
   `;
+  fitSidebar(true);
+}
+
+// De rechterbalk scrollt nooit: past de inhoud niet, dan wordt alle tekst in de balk
+// stapje voor stapje kleiner gemaakt tot alles precies past (ook met veel spelers).
+function fitSidebar(force) {
+  if (myRole !== 'tv') return;
+  const sb = $('tv-sidebar');
+  if (!sb || !sb.clientHeight) return;
+  // Alleen opnieuw rekenen als er iets veranderd is (scheelt werk tijdens het lopen van een pion)
+  const lb = $('tv-leaderboard');
+  const rules = $('tv-rules-box');
+  const key = [window.innerWidth, window.innerHeight, sb.clientHeight, lb ? lb.innerHTML.length : 0, rules ? rules.innerHTML.length : 0].join('|');
+  if (!force && key === fitSidebar._lastKey) return;
+  fitSidebar._lastKey = key;
+  const overflows = () => sb.scrollHeight > sb.clientHeight + 1;
+  let scale = 1;
+  sb.style.setProperty('--sb-scale', scale);
+  let guard = 0;
+  while (overflows() && scale > 0.5 && guard++ < 30) {
+    scale = Math.round((scale - 0.025) * 1000) / 1000;
+    sb.style.setProperty('--sb-scale', scale);
+  }
 }
 
 function setRoomCode(code) {
@@ -774,6 +811,7 @@ function replayScreenTo(conn) {
     if (e.to === 'all' || e.to === conn.gzbRole) sendTo(conn, e.msg);
   });
   if (activeCard) sendTo(conn, { type: 'CARD_PENALTY_DISPLAY', ...activeCard });
+  if (activeBounce) sendTo(conn, { type: 'BOUNCE_DISPLAY', replay: true, ...activeBounce });
 }
 
 function getPlayer(id) {
@@ -818,7 +856,10 @@ function saveTVState() {
     asked: [...askedQuestionKeys],
     phase: savePhase,
     winnerName: tvWinnerName,
-    kicked: [...kickedIds]
+    kicked: [...kickedIds],
+    turnStage,
+    moveTarget,
+    landNoKopduel
   });
 }
 
@@ -832,6 +873,9 @@ function restoreTVState(s) {
   tvWinnerName = s.winnerName || '';
   kickedIds = new Set(s.kicked || []);
   resumePhase = s.phase || 'lobby';
+  turnStage = s.turnStage || 'board';
+  moveTarget = typeof s.moveTarget === 'number' ? s.moveTarget : null;
+  landNoKopduel = !!s.landNoKopduel;
 }
 
 function applyResumePhase() {
@@ -845,7 +889,7 @@ function applyResumePhase() {
     emit({ type: 'GAME_FINISHED_WIN', winnerName: tvWinnerName }, { reset: true });
   } else if (resumePhase === 'game' && turnOrder.length) {
     gameStarted = true;
-    goToBoard(false);
+    resumeTurn();
   } else {
     gameStarted = false;
     phase = 'lobby';
@@ -853,6 +897,31 @@ function applyResumePhase() {
     setDisplay('tv-lobby-overlay', 'flex');
   }
   syncPlayers();
+  saveTVState();
+}
+
+// Na een crash/refresh van de tablet: ga verder waar de beurt gebleven was.
+// - Had de speler nog niet gelopen: hij mag (opnieuw) gooien.
+// - Stond hij al op zijn nieuwe vak: hij krijgt de vraag/opdracht van dat vak (opnieuw).
+// - Was de vraag al afgerond: de volgende speler is aan de beurt.
+function resumeTurn() {
+  const stage = turnStage;
+  const target = moveTarget;
+  const noKd = landNoKopduel;
+  goToBoard(false);
+  const p = currentPlayer();
+  if (!p) return;
+  if (stage === 'done') { goToBoard(true); return; }
+  if (stage !== 'landed' && stage !== 'kopduel') return;
+  if (typeof target === 'number' && target >= 1 && target <= 63) p.pos = target;
+  turnStage = 'landed';
+  moveTarget = p.pos;
+  landNoKopduel = stage === 'landed' && noKd;
+  phase = 'moving';
+  renderTokens();
+  updateTVLeaderboard();
+  syncPlayers();
+  evaluateTileArrival(p, { noKopduel: landNoKopduel });
   saveTVState();
 }
 
@@ -954,18 +1023,30 @@ const TV_HANDLERS = {
     goToBoard(false);
   },
 
+  // Scheids slaat de beurt over (direct vanaf het bord, of namens een geschorste speler)
   REF_SKIP_TURN() {
-    if (phase !== 'board') return;
+    if (phase !== 'board' && phase !== 'skip') return;
     const p = currentPlayer();
     if (p && p.skipTurns > 0) p.skipTurns--;
     goToBoard(true);
   },
 
+  // Scheids geeft de beurt: geschorste spelers mogen dan zelf hun beurt overslaan
   REF_ALLOW_ROLL() {
     if (phase !== 'board') return;
     const p = currentPlayer();
     if (!p) return;
-    beginRollPhase(p);
+    if (p.skipTurns > 0) beginSkipPhase(p);
+    else beginRollPhase(p);
+  },
+
+  // Geschorste speler tikt zelf op "Sla mijn beurt over"
+  PLAYER_SKIP_TURN(data) {
+    if (phase !== 'skip') return;
+    if (data.playerId !== turnOrder[currentTurnIndex]) return;
+    const p = currentPlayer();
+    if (p && p.skipTurns > 0) p.skipTurns--;
+    goToBoard(true);
   },
 
   PLAYER_DICE_ROLL(data) {
@@ -1076,6 +1157,8 @@ const TV_HANDLERS = {
     if (phase !== 'question' || !round || round.mode === 'kopduel') return;
     if (Object.keys(roundVerdicts).length === 0) return;
     phase = 'result';
+    // Vraag van het eigen vak afgerond = beurt klaar (een tussendoor-vraag vanaf het bord niet)
+    if (round.mode === 'normal' || (round.mode === 'manual' && !round.fromBoard)) turnStage = 'done';
     displayRegularResultsOnTV();
     openVarWindow();
   },
@@ -1093,8 +1176,14 @@ const TV_HANDLERS = {
 
   REF_VAR_DECISION(data) {
     if (phase !== 'var' || !varState || data.playerId !== varState.playerId) return;
-    phase = 'var_resolving';
+    phase = 'var_shown';
     resolveVarDecisionOnTV(data);
+  },
+
+  // Het VAR-scherm blijft staan tot de scheids het weghaalt
+  REF_DISMISS_VAR() {
+    if (phase !== 'var_shown') return;
+    closeVarScreenOnTV();
   },
 
   // --- Spelersbeheer door de scheids ---
@@ -1217,6 +1306,10 @@ const TV_HANDLERS = {
 
   REF_DISMISS_CARD() {
     dismissActiveCard();
+  },
+
+  REF_DISMISS_BOUNCE() {
+    dismissActiveBounce();
   }
 };
 
@@ -1231,6 +1324,7 @@ function kickPlayer(id) {
   if (!p) return;
   kickedIds.add(id);
   if (activeCard && activeCard.playerId === id) dismissActiveCard();
+  if (activeBounce && activeBounce.playerId === id) dismissActiveBounce();
   const c = connByPlayer[id];
   if (c) {
     sendTo(c, { type: 'PLAYER_KICKED', playerId: id });
@@ -1354,6 +1448,9 @@ function goToBoard(advance) {
   varWindow = { open: false, eligible: [] };
   pendingSpecialTile = null;
   turnRoll = null;
+  turnStage = 'board';
+  moveTarget = null;
+  landNoKopduel = false;
 
   if (turnOrder.length === 0) { backToLobby(); return; }
   if (advance) currentTurnIndex = (currentTurnIndex + 1) % turnOrder.length;
@@ -1377,18 +1474,47 @@ function goToBoard(advance) {
   saveTVState();
 }
 
+// De dobbelsteen schuift tijdelijk over de categorieën en regels in de rechterbalk
+function showTVDiceBox(p, mode, statusText) {
+  const box = $('tv-sidebar-dice-box');
+  if (!box) return;
+  box.classList.toggle('skip-mode', mode === 'skip');
+  box.style.borderColor = p.color;
+  box.style.display = 'flex';
+  const nameEl = $('tv-dice-turn-player');
+  if (nameEl) {
+    nameEl.innerText = mode === 'skip' ? `${p.name} is geschorst` : `${p.name} gooit...`;
+    nameEl.style.color = p.color;
+  }
+  if ($('tv-dice-status')) $('tv-dice-status').innerText = statusText || '';
+}
+
 function beginRollPhase(p) {
   phase = 'roll';
   turnRoll = null;
   renderTokens();
   updateTVLeaderboard();
-  setDisplay('tv-sidebar-dice-box', 'flex');
-  const nameEl = $('tv-dice-turn-player');
-  if (nameEl) { nameEl.innerText = `${p.name} gooit...`; nameEl.style.color = p.color; }
-  if ($('tv-dice-status')) $('tv-dice-status').innerText = 'Wachten op worp...';
-  const cube = $('tv-dice-cube');
-  if (cube) { cube.style.transition = 'none'; cube.style.transform = 'scale(0.58) rotateX(-15deg) rotateY(20deg)'; }
+  showTVDiceBox(p, 'roll', 'Wachten op worp...');
+  resetDice('tv-dice-cube', TV_DICE_SCALE);
   emit({ type: 'TURN_STARTED', activePlayerId: p.id, activePlayerName: p.name, activePlayerOnline: !!p.online, activePlayerManual: !!p.manual }, { reset: true });
+}
+
+// Geschorste speler heeft de beurt gekregen: hij slaat hem zelf over op zijn telefoon
+function beginSkipPhase(p) {
+  phase = 'skip';
+  turnRoll = null;
+  renderTokens();
+  updateTVLeaderboard();
+  showTVDiceBox(p, 'skip', `Slaat deze beurt over (nog ${plural(p.skipTurns, 'beurt', 'beurten')} geschorst)`);
+  emit({
+    type: 'TURN_STARTED',
+    activePlayerId: p.id,
+    activePlayerName: p.name,
+    activePlayerOnline: !!p.online,
+    activePlayerManual: !!p.manual,
+    mustSkip: true,
+    skipTurns: p.skipTurns
+  }, { reset: true });
 }
 
 function acceptRoll(roll, autoMove) {
@@ -1396,7 +1522,7 @@ function acceptRoll(roll, autoMove) {
   const st = $('tv-dice-status');
   if (st) st.innerText = 'De dobbelsteen rolt...';
   emit({ type: 'DICE_ROLLED', playerId: turnOrder[currentTurnIndex], roll });
-  animateDiceCube('tv-dice-cube', roll, 0.58, () => {
+  animateDiceCube('tv-dice-cube', roll, TV_DICE_SCALE, () => {
     if (st) st.innerText = `Gegooid: ${roll}!`;
     if (autoMove) setTimeout(startMoving, 500);
   });
@@ -1407,6 +1533,12 @@ function startMoving() {
   const p = currentPlayer();
   if (!p) return;
   phase = 'moving';
+  // Eindvak alvast onthouden (met terugkaatsen vanaf 63), voor als de tablet halverwege uitvalt
+  const raw = p.pos + turnRoll;
+  turnStage = 'landed';
+  moveTarget = raw > 63 ? 126 - raw : raw;
+  landNoKopduel = false;
+  saveTVState();
   emit({ type: 'PLAYER_MOVING', playerId: p.id, playerName: p.name, steps: turnRoll });
   executePlayerStepsWithBounce(p, turnRoll);
 }
@@ -1435,16 +1567,25 @@ function executePlayerStepsWithBounce(player, steps) {
   }, 700);
 }
 
-// Teruggekaatst van de kantine: per vakje terug één slok (subtiele melding)
+// Teruggekaatst van de kantine: per vakje terug één slok.
+// Staat groot in beeld tot de scheids hem weghaalt (net als de kaarten).
 function announceBounce(player, steps) {
-  const note = $('tv-bounce-note');
-  if (note) {
-    note.innerText = `↩️ ${player.name} kaatst terug van de kantine: ${plural(steps, 'vakje', 'vakjes')} terug = ${plural(steps, 'slok', 'slokken')} drinken 🍺`;
-    note.style.display = 'block';
-    clearTimeout(announceBounce._timer);
-    announceBounce._timer = setTimeout(() => { note.style.display = 'none'; }, 9000);
+  activeBounce = { playerId: player.id, playerName: player.name, steps };
+  const ov = $('tv-bounce-overlay');
+  if (ov) {
+    $('tv-bounce-title').innerText = `${player.name.toUpperCase()} KAATST TERUG!`;
+    $('tv-bounce-sub').innerText = `Te ver voor de kantine: ${plural(steps, 'vakje', 'vakjes')} terug`;
+    $('tv-bounce-drink').innerText = `${plural(steps, 'SLOK', 'SLOKKEN')} DRINKEN 🍺`;
+    ov.style.display = 'flex';
   }
-  emit({ type: 'PLAYER_BOUNCED', playerId: player.id, playerName: player.name, steps }, { log: false });
+  playAudioBeep(300, 0.3);
+  emit({ type: 'BOUNCE_DISPLAY', ...activeBounce }, { log: false });
+}
+
+function dismissActiveBounce() {
+  activeBounce = null;
+  setDisplay('tv-bounce-overlay', 'none');
+  emit({ type: 'BOUNCE_DISMISSED' }, { log: false });
 }
 
 function plural(n, one, many) {
@@ -1544,10 +1685,16 @@ function resolveSpecialTileEffect(data) {
     goToBoard(true);
   } else if (tile.action === 'JUMP') {
     phase = 'moving';
+    turnStage = 'landed';
+    moveTarget = tile.target;
+    landNoKopduel = false;
     animatePlayerJumpToTarget(player, tile.target, () => evaluateTileArrival(player));
   } else if (tile.action === 'MOVE_REL') {
     phase = 'moving';
     const target = Math.max(1, Math.min(63, player.pos + tile.offset));
+    turnStage = 'landed';
+    moveTarget = target;
+    landNoKopduel = false;
     animatePlayerJumpToTarget(player, target, () => evaluateTileArrival(player));
   } else if (tile.action === 'SKIP') {
     player.skipTurns += tile.turns;
@@ -1558,6 +1705,9 @@ function resolveSpecialTileEffect(data) {
       const targetOldPos = targetP.pos;
       targetP.pos = player.pos;
       phase = 'moving';
+      turnStage = 'landed';
+      moveTarget = targetOldPos;
+      landNoKopduel = true;
       // Alleen de wisselaar krijgt daarna de vraag van zijn nieuwe vakje (geen kopduel).
       animatePlayerJumpToTarget(player, targetOldPos, () => evaluateTileArrival(player, { noKopduel: true }));
     } else {
@@ -1618,6 +1768,7 @@ function finishRps(result, forced) {
       }
     }, 2600);
   } else {
+    turnStage = 'done';
     playAudioBeep(result === 'player' ? 780 : 240, 0.35);
     if (result === 'player') { try { confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } }); } catch (e) {} }
   }
@@ -1633,8 +1784,8 @@ function renderTVRps(reveal) {
   let verdict = `Ronde ${rpsState.round}: beide kiezen in het geheim op hun telefoon...`;
   if (reveal) {
     if (rpsState.result === 'tie') verdict = '🤝 GELIJKSPEL! Nog een keer...';
-    else if (rpsState.result === 'player') verdict = `🏆 ${rpsState.playerName.toUpperCase()} WINT! De Scheids neemt 3 slokken! 🍺`;
-    else verdict = `⚖️ DE SCHEIDS WINT! ${rpsState.playerName.toUpperCase()} neemt 3 slokken! 🍺`;
+    else if (rpsState.result === 'player') verdict = `🏆 ${rpsState.playerName.toUpperCase()} WINT! De Scheids neemt een shotje! 🥃`;
+    else verdict = `⚖️ DE SCHEIDS WINT! ${rpsState.playerName.toUpperCase()} neemt een shotje! 🥃`;
   }
   box.innerHTML = `
     <div class="tv-rps-board">
@@ -1739,8 +1890,8 @@ function revealQuestionOnTV() {
     const kd = round.kopduel;
     setDisplay('tv-stakes-row', 'flex');
     $('tv-q-cat').innerHTML = `💥 KOPDUEL: ${esc(kd.p1Name)} vs ${esc(kd.p2Name)} • verliezer neemt een shotje 🥃`;
-    $('tv-stake-good').innerText = `🏆 ${kd.p1Name} wint: ${kd.p1Name} +1 vak`;
-    $('tv-stake-bad').innerText = `🛡️ ${kd.p2Name} wint: ${kd.p1Name} -1 vak (${kd.p2Name} blijft staan)`;
+    $('tv-stake-good').innerText = `🏆 ${kd.p1Name} wint: ${kd.p1Name} 1 vak vooruit`;
+    $('tv-stake-bad').innerText = `🛡️ ${kd.p2Name} wint: ${kd.p1Name} 1 vak terug`;
   } else if (round.mode === 'free') {
     setDisplay('tv-stakes-row', 'none');
     $('tv-q-cat').innerHTML = `${catLabel(q.cat)} • 👥 GROEPSVRAAG`;
@@ -1994,14 +2145,13 @@ function triggerVarCheckOnTV(player) {
 function resolveVarDecisionOnTV(data) {
   const c = getPlayer(varState.playerId);
   const cName = c ? c.name.toUpperCase() : 'SPELER';
-  const returnPhase = varState.returnPhase;
   const varOv = $('tv-var-overlay');
+  let changed = 0;
 
   if (data.decision === 'GOAL') {
     // Gelijk: het antwoord in de lijst klopte niet. De scheids past de uitslag zo nodig aan.
     const newAns = String(data.newAnswer || '').trim().slice(0, 140);
     if (newAns) round.varAnswer = newAns;
-    let changed = 0;
     if (round.mode === 'kopduel') {
       const kd = round.kopduel;
       if ([kd.p1Id, kd.p2Id].includes(data.kdWinnerId) && data.kdWinnerId !== round.kdWinnerId) {
@@ -2039,17 +2189,27 @@ function resolveVarDecisionOnTV(data) {
   syncPlayers();
   varOv.style.display = 'flex';
 
-  setTimeout(() => {
-    if (phase !== 'var_resolving') return;
-    varOv.style.display = 'none';
-    removeFromLog('REF_VAR_CHECK_PROMPT');
-    varState = null;
-    phase = returnPhase;
-    if (phase === 'kopduel_result') renderKopduelResultOnTV();
-    else displayRegularResultsOnTV();
-    openVarWindow(); // blijft dicht: deze vraag is al gecheckt
-    saveTVState();
-  }, 3800);
+  // Het scherm blijft staan; de scheids krijgt een knop om het weg te halen.
+  removeFromLog('REF_VAR_CHECK_PROMPT');
+  emit({
+    type: 'VAR_DECIDED',
+    decision: data.decision === 'GOAL' ? 'GOAL' : 'OFFSIDE',
+    playerName: c ? c.name : 'Speler',
+    changed
+  }, { to: 'ref' });
+  saveTVState();
+}
+
+function closeVarScreenOnTV() {
+  const returnPhase = varState ? varState.returnPhase : 'result';
+  setDisplay('tv-var-overlay', 'none');
+  removeFromLog('VAR_DECIDED');
+  varState = null;
+  phase = returnPhase;
+  if (phase === 'kopduel_result') renderKopduelResultOnTV();
+  else displayRegularResultsOnTV();
+  openVarWindow(); // blijft dicht: deze vraag is al gecheckt
+  saveTVState();
 }
 
 // --- Kopduel ---
@@ -2077,41 +2237,64 @@ function handleKopduelVerdictOnTV(data) {
   openVarWindow();
 }
 
+// Korte samenvatting van een kopduel: wie drinkt er een shotje en wie verschuift er.
+// viewerId: voor die speler staat er "Jij" in plaats van zijn naam.
+function kopduelSummaryLines(viewerId) {
+  const kd = round && round.kopduel;
+  if (!kd) return { shot: '', move: '' };
+  const roller = getPlayer(kd.rollerId);
+  const defenderId = kd.rollerId === kd.p1Id ? kd.p2Id : kd.p1Id;
+  const defender = getPlayer(defenderId);
+  const rollerName = roller ? roller.name : kd.p1Name;
+  const defenderName = defender ? defender.name : kd.p2Name;
+  const rollerWon = round.kdWinnerId === kd.rollerId;
+  const loserId = rollerWon ? defenderId : kd.rollerId;
+  const loserName = rollerWon ? defenderName : rollerName;
+  const who = (id, name) => (id === viewerId ? 'Jij' : name);
+  return {
+    shot: `🥃 ${who(loserId, loserName)} neemt een shotje`,
+    move: `🏃 ${who(kd.rollerId, rollerName)} gaat 1 vakje ${rollerWon ? 'vooruit' : 'terug'}`
+  };
+}
+
 function renderKopduelResultOnTV() {
   const kd = round && round.kopduel;
   if (!kd) return;
   stopTVMedia();
   const winnerId = round.kdWinnerId;
   const roller = getPlayer(kd.rollerId);
-  const rollerName = roller ? roller.name : kd.p1Name;
   const rollerWon = winnerId === kd.rollerId;
-  const loserId = rollerWon ? kd.p2Id : kd.rollerId;
+  const defenderId = kd.rollerId === kd.p1Id ? kd.p2Id : kd.p1Id;
+  const loserId = rollerWon ? defenderId : kd.rollerId;
   const varTag = round.kdVarFlipped ? ' 📺 VAR' : '';
+
+  // Waar de gooier straks heen gaat (ook voor als de tablet tussendoor uitvalt)
+  if (roller) {
+    turnStage = 'kopduel';
+    moveTarget = rollerWon ? Math.min(63, roller.pos + 1) : Math.max(1, roller.pos - 1);
+    landNoKopduel = false;
+  }
 
   const ov = $('tv-question-overlay');
   ov.style.display = 'flex';
   ov.classList.add('has-results');
   const resBox = $('tv-result-box');
   resBox.style.display = 'flex';
-  resBox.innerHTML = [kd.p1Id, kd.p2Id].map(pid => {
+  const rows = [kd.p1Id, kd.p2Id].map(pid => {
     const p = getPlayer(pid);
     const isWin = pid === winnerId;
-    const isRoller = pid === kd.rollerId;
     const border = isWin ? '#10b981' : '#ef4444';
     const bg = isWin ? 'rgba(16, 185, 129, 0.25)' : 'rgba(239, 68, 68, 0.25)';
-    let consequence;
-    if (isRoller && isWin) consequence = `🏆 GEWONNEN! ${rollerName} gaat 1 vakje vooruit en krijgt de vraag/opdracht van dat vakje`;
-    else if (isRoller && !isWin) consequence = `❌ VERLOREN! SHOTJE 🥃 • ${rollerName} gaat 1 vakje terug en krijgt de vraag/opdracht van dat vakje`;
-    else if (!isRoller && isWin) consequence = `🏆 GEWONNEN! Blijft staan • ${rollerName} neemt een shotje & gaat 1 vakje terug`;
-    else consequence = `❌ VERLOREN! SHOTJE 🥃 • blijft staan (${rollerName} gaat 1 vakje vooruit)`;
     const ans = receivedAnswers[pid];
     return `
       <div class="res-row-card" style="background:${bg}; border-color:${border};">
         <div><strong>${esc(p ? p.name : '?')}</strong> gokte: <b>"${esc(ans !== undefined ? ans : '-')}"</b></div>
-        <div style="font-weight:900; color:${border};">${esc(consequence + varTag)}</div>
+        <div style="font-weight:900; color:${border};">${isWin ? '🏆 GEWONNEN' : '❌ VERLOREN'}</div>
       </div>
     `;
   }).join('');
+  const sum = kopduelSummaryLines('');
+  resBox.innerHTML = rows + `<div class="res-summary">${esc(sum.shot)} &nbsp;•&nbsp; ${esc(sum.move)}${esc(varTag)}</div>`;
 
   $('tv-q-status').innerText = `Juiste antwoord: ${correctAnswerText()}`;
   if (round.q) mountTVMedia(round.q.ansType, round.q.ansMedia, $('tv-answer-media-box'));
@@ -2120,16 +2303,12 @@ function renderKopduelResultOnTV() {
   kdVerdicts[winnerId] = { ans: receivedAnswers[winnerId] || '-', correct: true };
   kdVerdicts[loserId] = { ans: receivedAnswers[loserId] || '-', correct: false };
 
-  // Alleen de gooier verschuift; de speler die er al stond blijft staan.
-  const defenderId = kd.rollerId === kd.p1Id ? kd.p2Id : kd.p1Id;
+  // Op de telefoons: alleen wie er een shotje neemt en wie er verschuift
   const texts = {};
-  if (rollerWon) {
-    texts[kd.rollerId] = 'Kopduel gewonnen! Je gaat 1 vakje vooruit en krijgt de vraag/opdracht van dat vakje.';
-    texts[defenderId] = `Kopduel verloren! Neem een shotje 🥃. Jij blijft staan, ${rollerName} gaat 1 vakje vooruit.`;
-  } else {
-    texts[kd.rollerId] = 'Kopduel verloren! Neem een shotje 🥃 en ga 1 vakje terug. Daar krijg je de vraag/opdracht van dat vakje.';
-    texts[defenderId] = `Kopduel gewonnen! Jij blijft staan. ${rollerName} neemt een shotje en gaat 1 vakje terug.`;
-  }
+  [kd.p1Id, kd.p2Id].forEach(pid => {
+    const s = kopduelSummaryLines(pid);
+    texts[pid] = `${s.shot}\n${s.move}`;
+  });
 
   emit({
     type: 'SHOW_PLAYER_RESULT',
@@ -2137,6 +2316,7 @@ function renderKopduelResultOnTV() {
     goodText: '',
     badText: '',
     texts,
+    summary: `${sum.shot}\n${sum.move}`,
     names: verdictNames(kdVerdicts),
     isKopduel: true,
     freePlayMode: false
@@ -2152,8 +2332,23 @@ function continueAfterKopduelMoveOnTV() {
   stopTVMedia();
   if (!roller) { goToBoard(true); return; }
   round = null;
+  receivedAnswers = {};
+  roundVerdicts = {};
+  varWindow = { open: false, eligible: [] };
   phase = 'moving';
   const targetPos = rollerWon ? Math.min(63, roller.pos + 1) : Math.max(1, roller.pos - 1);
+  turnStage = 'landed';
+  moveTarget = targetPos;
+  landNoKopduel = false;
+  // Alle telefoons direct van de kopduel-uitslag af halen (anders blijft die hangen)
+  emit({
+    type: 'PLAYER_MOVING',
+    playerId: roller.id,
+    playerName: roller.name,
+    steps: 1,
+    back: !rollerWon
+  }, { reset: true });
+  emitVarWindow();
   animatePlayerJumpToTarget(roller, targetPos, () => evaluateTileArrival(roller));
 }
 
@@ -2199,6 +2394,7 @@ function applyCardPenaltyOnTV(playerId, cardType, reason) {
   emit({ type: 'CARD_PENALTY_DISPLAY', ...activeCard }, { log: false });
   syncPlayers();
   if (phase === 'board') goToBoard(false);
+  else if (phase === 'skip' && turnOrder[currentTurnIndex] === p.id) beginSkipPhase(p); // schorsing bijwerken
 }
 
 function dismissActiveCard() {
@@ -2282,13 +2478,13 @@ function drawPitch() {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = `<g fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3">${parts.join('')}</g>`;
 }
-window.addEventListener('resize', () => { if (myRole === 'tv') drawPitch(); });
+window.addEventListener('resize', () => { if (myRole === 'tv') { drawPitch(); fitSidebar(true); } });
 
 function renderTokens() {
   const activePlayerId = (!freePlayMode && gameStarted && turnOrder.length > 0) ? turnOrder[currentTurnIndex] : '';
   BOARD_TILES.forEach(t => {
     const tileDiv = $(`tile-${t.num}`);
-    if (tileDiv) tileDiv.classList.remove('active-player-tile');
+    if (tileDiv) tileDiv.classList.remove('active-player-tile', 'occupied');
     const el = $(`tokens-tile-${t.num}`);
     if (el) { el.innerHTML = ''; el.classList.remove('multi'); }
   });
@@ -2297,6 +2493,7 @@ function renderTokens() {
     const tileDiv = $(`tile-${p.pos}`);
     if (!el) return;
     const isTurn = p.id === activePlayerId;
+    if (tileDiv) tileDiv.classList.add('occupied');
     if (isTurn && tileDiv) tileDiv.classList.add('active-player-tile');
     const tok = document.createElement('div');
     tok.className = `p-token ${isTurn ? 'active-board-token' : ''} ${p.online ? '' : 'offline-token'}`;
@@ -2337,8 +2534,8 @@ function updateTVLeaderboard() {
   $('tv-leaderboard').innerHTML = orderedList.map((p, idx) => {
     const dist = 63 - p.pos;
     const isActive = !freePlayMode && p.id === activePlayerId;
-    const skipBadge = p.skipTurns > 0 ? ` • 🩼${p.skipTurns}x` : '';
-    const yellowBadge = p.yellowCards > 0 ? ' • 🟨' : '';
+    const skipBadge = p.skipTurns > 0 ? `<span>🩼${p.skipTurns}</span>` : '';
+    const yellowBadge = p.yellowCards > 0 ? '<span>🟨</span>' : '';
     const varBadge = p.varLeft ? '<span class="var-pill-on">📺 VAR</span>' : '<span class="var-pill-off">VAR ✖</span>';
     const offBadge = p.manual ? '<span class="manual-pill">🖐️</span>' : (p.online ? '' : '<span class="offline-pill">📵</span>');
     return `
@@ -2346,15 +2543,19 @@ function updateTVLeaderboard() {
         <img src="${esc(avatarOf(p))}" class="lb-avatar" style="border-color: ${p.color};">
         <div class="lb-info">
           <div class="lb-top">
-            <span style="color: ${p.color};">${idx + 1}. ${esc(p.name)}</span>
+            <span class="lb-name" style="color: ${p.color};">${idx + 1}. ${esc(p.name)}</span>
             <span class="rank-pill">#${rankMap[p.id] || idx + 1}</span>
           </div>
-          <div class="lb-sub">Vak ${p.pos} (${dist === 0 ? '🏆' : '-' + dist})${skipBadge}${yellowBadge} ${varBadge} ${offBadge}</div>
+          <div class="lb-sub">
+            <span class="lb-pos">Vak ${p.pos} (${dist === 0 ? '🏆' : '-' + dist})</span>
+            <span class="lb-badges">${skipBadge}${yellowBadge}${varBadge}${offBadge}</span>
+          </div>
           ${isActive ? '<div class="turn-tag">🎲 AAN DE BEURT</div>' : ''}
         </div>
       </div>
     `;
   }).join('');
+  fitSidebar();
 }
 
 function renderTVRollOrder() {
@@ -2843,7 +3044,7 @@ function resetMobileBackground() {
 }
 
 function hideAllMobileCards() {
-  ['m-lobby-card', 'm-roll-order-card', 'm-turn-card', 'm-wait-turn-card', 'm-answer-card', 'm-rps-card', 'm-result-card'].forEach(id => setDisplay(id, 'none'));
+  ['m-lobby-card', 'm-roll-order-card', 'm-turn-card', 'm-skip-card', 'm-wait-turn-card', 'm-answer-card', 'm-rps-card', 'm-result-card'].forEach(id => setDisplay(id, 'none'));
 }
 
 function showWait(title, sub) {
@@ -2982,8 +3183,8 @@ function handlePlayerIncomingData(data) {
       hidePlayerCardOverlay();
       break;
 
-    case 'PLAYER_BOUNCED':
-      showToast(bounceText(data, data.playerId === myPlayerId), 7000);
+    case 'BOUNCE_DISPLAY':
+      if (!data.replay) showToast(bounceText(data, data.playerId === myPlayerId), 8000);
       break;
 
     case 'START_WIEGELOOT': {
@@ -3057,7 +3258,9 @@ function handlePlayerIncomingData(data) {
         $('m-tile-info').innerText = `Vak ${me.pos} (Nog ${63 - me.pos})`;
       }
       if (data.nextPlayerId === myPlayerId) {
-        showWait('🎲 Jij bent zo aan de beurt!', data.nextPlayerSkip > 0 ? `🩼 Je moet nog ${data.nextPlayerSkip} beurt(en) overslaan.` : 'Wacht op het startsein van de Scheids.');
+        showWait('🎲 Jij bent zo aan de beurt!', data.nextPlayerSkip > 0
+          ? `🩼 Je bent nog ${data.nextPlayerSkip === 1 ? '1 beurt' : data.nextPlayerSkip + ' beurten'} geschorst. Zodra de Scheids je de beurt geeft, sla je hem hier over.`
+          : 'Wacht op het startsein van de Scheids.');
       } else {
         showWait('Spelbord Actief', `Volgende aan de beurt: ${data.nextPlayerName}`);
       }
@@ -3068,6 +3271,19 @@ function handlePlayerIncomingData(data) {
     case 'TURN_STARTED':
       resetMobileBackground();
       hideAllMobileCards();
+      if (data.mustSkip) {
+        if (data.activePlayerId === myPlayerId) {
+          setDisplay('m-skip-card', 'flex');
+          const n = data.skipTurns || 1;
+          $('m-skip-text').innerText = `Je moet nog ${n === 1 ? '1 beurt' : n + ' beurten'} overslaan. Tik hieronder om deze beurt over te slaan.`;
+          const b = $('m-btn-skip-turn');
+          b.disabled = false;
+          b.innerText = '⏭️ Sla mijn beurt over';
+        } else {
+          showWait(`🩼 ${esc(data.activePlayerName)} is geschorst`, 'Deze beurt wordt overgeslagen.');
+        }
+        break;
+      }
       if (data.activePlayerId === myPlayerId) {
         playerRolling = false;
         pendingRoll = 0;
@@ -3097,14 +3313,17 @@ function handlePlayerIncomingData(data) {
       }
       break;
 
-    case 'PLAYER_MOVING':
+    case 'PLAYER_MOVING': {
+      const stap = data.steps === 1 ? '1 stap' : `${data.steps} stappen`;
+      const richting = data.back ? ' terug' : '';
       if (data.playerId === myPlayerId) showWait('Je pion loopt over het veld...', 'Kijk naar de TV!');
-      else showWait(`${esc(data.playerName)} loopt ${data.steps} stappen...`, 'Kijk naar de TV!');
+      else showWait(`${esc(data.playerName)} loopt ${stap}${richting}...`, 'Kijk naar de TV!');
       break;
+    }
 
     case 'SPECIAL_TILE_PENDING':
     case 'SPECIAL_TILE_TRIGGERED':
-      if (isVisible('m-rps-card') || isVisible('m-result-card')) break;
+      // (De RPS-kaart komt pas ná dit bericht, dus dit wacht-scherm mag altijd.)
       showWait('Kijk naar het bord!', 'Wachten op de Scheids...');
       break;
 
@@ -3115,7 +3334,7 @@ function handlePlayerIncomingData(data) {
         rpsMyPick = null;
         setDisplay('m-rps-card', 'flex');
         $('m-rps-title').innerText = data.round > 1 ? `✊✋✌️ Ronde ${data.round}! Kies opnieuw` : '✊✋✌️ Steen, papier, schaar tegen de Scheids!';
-        $('m-rps-status').innerText = 'Kies in het geheim. De verliezer neemt 3 slokken!';
+        $('m-rps-status').innerText = 'Kies in het geheim. De verliezer neemt een shotje! 🥃';
         Object.keys(RPS_OPTIONS).forEach(k => {
           const b = $(`m-rps-${k}`);
           if (b) { b.disabled = false; b.classList.remove('selected'); }
@@ -3137,8 +3356,8 @@ function handlePlayerIncomingData(data) {
       hideAllMobileCards();
       const mv = $('mobile-view');
       let icon = '🤝', title = 'GELIJKSPEL!', sub = 'Nog een keer...', bg = '#ca8a04';
-      if (data.result === 'player') { icon = '🏆'; title = 'GEWONNEN!'; sub = 'De Scheids neemt 3 slokken! 🍺'; bg = '#16a34a'; }
-      if (data.result === 'ref') { icon = '❌'; title = 'VERLOREN!'; sub = 'Neem 3 slokken! 🍺'; bg = '#dc2626'; }
+      if (data.result === 'player') { icon = '🏆'; title = 'GEWONNEN!'; sub = 'De Scheids neemt een shotje! 🥃'; bg = '#16a34a'; }
+      if (data.result === 'ref') { icon = '❌'; title = 'VERLOREN!'; sub = 'Neem een shotje! 🥃'; bg = '#dc2626'; }
       mv.style.backgroundColor = bg;
       setDisplay('m-result-card', 'flex');
       $('m-result-icon').innerText = icon;
@@ -3194,20 +3413,24 @@ function handlePlayerIncomingData(data) {
       setDisplay('m-result-card', 'flex');
       if (myVerdict) {
         $('mobile-view').style.backgroundColor = myVerdict.correct ? '#16a34a' : '#dc2626';
-        $('m-result-icon').innerText = myVerdict.correct ? '✅' : '❌';
-        $('m-result-title').innerText = myVerdict.correct ? 'GOED!' : 'FOUT!';
+        $('m-result-icon').innerText = data.isKopduel ? (myVerdict.correct ? '🏆' : '❌') : (myVerdict.correct ? '✅' : '❌');
+        $('m-result-title').innerText = data.isKopduel
+          ? (myVerdict.correct ? 'GEWONNEN!' : 'VERLOREN!')
+          : (myVerdict.correct ? 'GOED!' : 'FOUT!');
         const ownText = data.texts && data.texts[myPlayerId];
         $('m-result-sub').innerText = ownText || (data.freePlayMode ? '' : (myVerdict.correct ? data.goodText : data.badText));
         $('m-result-extra').innerText = '';
       } else {
         resetMobileBackground();
         const names = data.names || {};
-        $('m-result-icon').innerText = '📢';
-        $('m-result-title').innerText = 'UITSLAG';
-        $('m-result-sub').innerText = Object.keys(verdicts).map(id => {
-          const v = verdicts[id];
-          return `${names[id] || 'Speler'}: ${v.skipped ? '🏳️ Geskipt' : (v.correct ? '✅ GOED' : '❌ FOUT')}`;
-        }).join('\n');
+        $('m-result-icon').innerText = data.isKopduel ? '💥' : '📢';
+        $('m-result-title').innerText = data.isKopduel ? 'KOPDUEL' : 'UITSLAG';
+        $('m-result-sub').innerText = data.isKopduel && data.summary
+          ? data.summary
+          : Object.keys(verdicts).map(id => {
+            const v = verdicts[id];
+            return `${names[id] || 'Speler'}: ${v.skipped ? '🏳️ Geskipt' : (v.correct ? '✅ GOED' : '❌ FOUT')}`;
+          }).join('\n');
         $('m-result-extra').innerText = 'Kijk naar de TV.';
       }
       updateMobileVarButton();
@@ -3290,6 +3513,14 @@ function playerRollDice() {
   });
 }
 
+// Geschorste speler slaat zelf zijn beurt over (pas nadat de scheids hem de beurt gaf)
+function playerSkipTurn() {
+  const b = $('m-btn-skip-turn');
+  if (b && b.disabled) return;
+  if (!clientSend({ type: 'PLAYER_SKIP_TURN', playerId: myPlayerId })) return;
+  if (b) { b.disabled = true; b.innerText = '⏳ Beurt wordt overgeslagen...'; }
+}
+
 function playerExecuteSteps() {
   if (!clientSend({ type: 'PLAYER_EXECUTE_STEPS', playerId: myPlayerId })) return;
   showWait('Je pion loopt over het veld...', 'Kijk naar de TV!');
@@ -3361,6 +3592,7 @@ let penalty = { step: 'list', playerId: '', cardType: '', reason: '', custom: ''
 let refBoardState = '';
 let refVarPrompt = null;       // laatste VAR-check die de scheids moet beoordelen
 let refVarEdit = { verdicts: {}, kdWinnerId: '', newAnswer: '' };
+let refNotices = { card: null, bounce: null };   // wat er nu op de TV staat en door de scheids weggehaald moet worden
 
 function showRefereeSetup() {
   setDisplay('view-select', 'none');
@@ -3448,16 +3680,23 @@ function handleRefIncomingData(data) {
       break;
 
     case 'CARD_PENALTY_DISPLAY':
-      $('ref-card-bar-text').innerText = `${data.cardType === 'rood' ? '🟥' : '🟨'} Kaart voor ${data.playerName} staat in beeld`;
-      setDisplay('ref-card-bar', 'flex');
+      refNotices.card = data;
+      renderRefNoticeBar();
       break;
 
     case 'CARD_DISMISSED':
-      setDisplay('ref-card-bar', 'none');
+      refNotices.card = null;
+      renderRefNoticeBar();
       break;
 
-    case 'PLAYER_BOUNCED':
-      showToast(bounceText(data, false), 7000);
+    case 'BOUNCE_DISPLAY':
+      refNotices.bounce = data;
+      renderRefNoticeBar();
+      break;
+
+    case 'BOUNCE_DISMISSED':
+      refNotices.bounce = null;
+      renderRefNoticeBar();
       break;
 
     case 'BACK_TO_LOBBY':
@@ -3507,9 +3746,9 @@ function handleRefIncomingData(data) {
       break;
 
     case 'TURN_STARTED':
-      refBoardPlayer = { id: data.activePlayerId, name: data.activePlayerName, skip: 0, online: data.activePlayerOnline, manual: !!data.activePlayerManual };
+      refBoardPlayer = { id: data.activePlayerId, name: data.activePlayerName, skip: data.skipTurns || 0, online: data.activePlayerOnline, manual: !!data.activePlayerManual };
       showRefCard('ref-board-card');
-      renderRefBoardCard('rolling');
+      renderRefBoardCard(data.mustSkip ? 'skipping' : 'rolling');
       break;
 
     case 'DICE_ROLLED':
@@ -3541,7 +3780,7 @@ function handleRefIncomingData(data) {
 
     case 'SPECIAL_TILE_PENDING':
       showRefCard('ref-special-card');
-      $('ref-spec-badge').innerText = `Vak ${data.tile.num} (Op Bord)`;
+      $('ref-spec-badge').innerText = `Vak ${data.tile.num}`;
       $('ref-spec-title').innerText = data.tile.title;
       $('ref-spec-desc').innerText = `${data.playerName} is geland! Klik hieronder om de uitleg groot op TV te tonen.`;
       $('ref-spec-buttons').innerHTML = '<button class="btn btn-yellow" onclick="refOpenSpecialOnTV(this)">📺 Toon Speciaal Vakje op TV</button>';
@@ -3579,7 +3818,7 @@ function handleRefIncomingData(data) {
       showRefCard('ref-special-card');
       $('ref-spec-badge').innerText = `✊✋✌️ Ronde ${data.round}`;
       $('ref-spec-title').innerText = `Steen, papier, schaar vs ${data.playerName}`;
-      $('ref-spec-desc').innerText = 'Kies jouw hand (geheim). De verliezer neemt 3 slokken!';
+      $('ref-spec-desc').innerText = 'Kies jouw hand (geheim). De verliezer neemt een shotje! 🥃';
       $('ref-spec-buttons').innerHTML = `
         <div class="rps-row">
           ${Object.keys(RPS_OPTIONS).map(k => `<button class="rps-btn" id="ref-rps-${k}" onclick="refRpsChoose('${k}')">${RPS_OPTIONS[k].icon}<span>${RPS_OPTIONS[k].label}</span></button>`).join('')}
@@ -3607,8 +3846,8 @@ function handleRefIncomingData(data) {
       const name = data.playerName;
       let text;
       if (data.result === 'tie') text = '🤝 Gelijkspel! Er start zo een nieuwe ronde...';
-      else if (data.result === 'player') text = `🏆 ${name} wint! Jij neemt 3 slokken 🍺`;
-      else text = `⚖️ Jij wint! ${name} neemt 3 slokken 🍺`;
+      else if (data.result === 'player') text = `🏆 ${name} wint! Jij neemt een shotje 🥃`;
+      else text = `⚖️ Jij wint! ${name} neemt een shotje 🥃`;
       const picks = data.forced ? '' : `<div style="font-size:2rem;">${RPS_OPTIONS[data.playerPick].icon} vs ${RPS_OPTIONS[data.refPick].icon}</div>`;
       $('ref-spec-desc').innerText = '';
       $('ref-spec-buttons').innerHTML = `
@@ -3691,6 +3930,22 @@ function handleRefIncomingData(data) {
       Object.keys(data.verdicts || {}).forEach(id => { refVarEdit.verdicts[id] = !!data.verdicts[id].correct; });
       renderRefVarPrompt();
       break;
+
+    // De VAR-uitslag staat op de TV: de scheids haalt hem weg als iedereen het gezien heeft
+    case 'VAR_DECIDED': {
+      refVarPrompt = null;
+      showRefCard('ref-special-card');
+      const goal = data.decision === 'GOAL';
+      $('ref-spec-badge').innerText = '📺 VAR';
+      $('ref-spec-title').innerText = goal ? `⚽ DOELPUNT: ${data.playerName} heeft gelijk` : `🚩 BUITENSPEL: ${data.playerName} heeft ongelijk`;
+      $('ref-spec-desc').innerText = goal
+        ? `Jij neemt een atje 🍺. ${data.changed ? 'De uitslag is aangepast.' : 'De uitslag blijft staan.'} ${data.playerName} houdt de VAR.`
+        : `${data.playerName} neemt een shotje 🥃 en is de VAR kwijt.`;
+      $('ref-spec-buttons').innerHTML = `
+        <div class="ref-hint">De VAR-uitslag staat groot op de TV tot jij hem weghaalt.</div>
+        <button class="btn btn-green" onclick="refDismissVar(this)">✅ VAR-scherm weghalen</button>`;
+      break;
+    }
 
     default:
       break;
@@ -3821,13 +4076,25 @@ function renderRefBoardCard(state, value) {
     offline.innerText = `📵 ${p.name} heeft geen verbinding. Wacht even, of gooi namens ${p.name}.`;
   }
 
+  allow.innerText = '🎲 Laat Speler Gooien';
   if (state === 'wait') {
     $('ref-next-player-title').innerText = `Aan de beurt: ${p.name}`;
     if (p.skip > 0) {
-      $('ref-board-sub').innerText = `🩼 Let op: ${p.name} moet nog ${p.skip} beurt(en) overslaan!`;
+      const nog = p.skip === 1 ? '1 beurt' : `${p.skip} beurten`;
       skip.style.display = 'inline-flex';
-      skip.className = 'btn btn-yellow';
-      skip.innerText = '⏭️ Beurt overslaan (schorsing) & volgende';
+      if (viaRef) {
+        // Geen (werkende) telefoon: de scheids slaat de beurt direct over
+        $('ref-board-sub').innerText = `🩼 ${p.name} is nog ${nog} geschorst en speelt via jou: sla de beurt over.`;
+        skip.className = 'btn btn-yellow';
+        skip.innerText = '⏭️ Beurt overslaan (schorsing) & volgende';
+      } else {
+        // Speler krijgt de beurt en slaat hem zelf over op zijn telefoon
+        $('ref-board-sub').innerText = `🩼 ${p.name} is nog ${nog} geschorst. Geef de beurt: ${p.name} slaat hem dan zelf over op zijn telefoon.`;
+        allow.style.display = 'inline-flex';
+        allow.innerText = `🩼 Geef ${p.name} de beurt (overslaan)`;
+        skip.className = 'btn btn-ghost btn-small';
+        skip.innerText = '⏭️ Direct overslaan namens speler';
+      }
     } else {
       $('ref-board-sub').innerText = viaRef ? `Gooi voor ${p.name}: digitaal of met een echte dobbelsteen.` : 'Klik hieronder wanneer de speler mag gooien.';
       if (viaRef) {
@@ -3855,8 +4122,20 @@ function renderRefBoardCard(state, value) {
     rollFor.style.display = 'inline-flex';
     rollFor.className = viaRef ? 'btn btn-green' : 'btn btn-ghost btn-small';
     rollFor.innerText = `🏃 Zet ${value} stappen namens ${p.name}`;
+  } else if (state === 'skipping') {
+    $('ref-next-player-title').innerText = `🩼 ${p.name} is geschorst`;
+    skip.style.display = 'inline-flex';
+    if (viaRef) {
+      $('ref-board-sub').innerText = `${p.name} speelt via jou: sla de beurt namens ${p.name} over.`;
+      skip.className = 'btn btn-yellow';
+      skip.innerText = `⏭️ Beurt overslaan namens ${p.name}`;
+    } else {
+      $('ref-board-sub').innerText = `Wachten tot ${p.name} op zijn telefoon de beurt overslaat...`;
+      skip.className = 'btn btn-ghost btn-small';
+      skip.innerText = `⏭️ Lukt het niet? Sla over namens ${p.name}`;
+    }
   } else if (state === 'moving') {
-    $('ref-board-sub').innerText = `De pion loopt ${value} stappen...`;
+    $('ref-board-sub').innerText = `De pion loopt ${value === 1 ? '1 stap' : value + ' stappen'}...`;
     offline.style.display = 'none';
   }
 }
@@ -3921,7 +4200,11 @@ function renderRefPreview(data) {
   $('ref-status-sub').innerText = data.freePlayMode ? 'Vrije Quizmodus' : 'Vraag klaarzetten';
   const prio = data.question ? ` • P${data.question.priority}` : '';
   $('ref-pre-cat').innerHTML = data.freePlayMode ? `${data.categoryName}${prio}` : `${data.categoryName} (Vak ${esc(data.tileNum)}${prio})`;
-  $('ref-pre-title').innerText = data.freePlayMode ? 'Groepsvraag klaar!' : `${data.playerName} staat op het bord!`;
+  let preTitle;
+  if (data.freePlayMode) preTitle = 'Groepsvraag klaar!';
+  else if (data.mode === 'kopduel' && data.kopduel) preTitle = `💥 Kopduel: ${data.kopduel.p1Name} vs ${data.kopduel.p2Name}`;
+  else preTitle = `${data.playerName} staat op vak ${data.tileNum}`;
+  $('ref-pre-title').innerText = preTitle;
 
   if (data.noQuestion) {
     setDisplay('ref-pre-box', 'none');
@@ -4193,8 +4476,42 @@ function refSendVarDecision(decision) {
   $('ref-spec-buttons').innerHTML = '<div class="ref-hint">⏳ VAR-beslissing wordt op de TV getoond...</div>';
 }
 
+// Balk onderaan bij de scheids: alles wat op de TV staat en door hem weggehaald moet worden
+function renderRefNoticeBar() {
+  const bar = $('ref-notice-bar');
+  if (!bar) return;
+  const rows = [];
+  if (refNotices.card) {
+    const c = refNotices.card;
+    rows.push(`
+      <div class="ref-notice-row">
+        <span>${c.cardType === 'rood' ? '🟥' : '🟨'} Kaart voor ${esc(c.playerName)} staat in beeld</span>
+        <button class="btn btn-green btn-small" onclick="refDismissCard()">✅ Weghalen</button>
+      </div>`);
+  }
+  if (refNotices.bounce) {
+    const b = refNotices.bounce;
+    rows.push(`
+      <div class="ref-notice-row">
+        <span>↩️ ${esc(b.playerName)} kaatst terug: ${b.steps === 1 ? '1 slok' : b.steps + ' slokken'} 🍺</span>
+        <button class="btn btn-green btn-small" onclick="refDismissBounce()">✅ Weghalen</button>
+      </div>`);
+  }
+  bar.innerHTML = rows.join('');
+  bar.style.display = rows.length ? 'flex' : 'none';
+}
+
 function refDismissCard() {
   clientSend({ type: 'REF_DISMISS_CARD' });
+}
+
+function refDismissBounce() {
+  clientSend({ type: 'REF_DISMISS_BOUNCE' });
+}
+
+function refDismissVar(btn) {
+  if (!clientSend({ type: 'REF_DISMISS_VAR' })) return;
+  if (btn) btn.disabled = true;
 }
 
 function refStartFreePlay() {
