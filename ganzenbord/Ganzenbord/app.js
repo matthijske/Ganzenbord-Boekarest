@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
-   GANZENBORD BOEKAREST — app.js (v8)
+   GANZENBORD BOEKAREST — app.js (v9)
    Eén script voor drie rollen:
    - TV / tablet : de "host". Houdt de volledige spelstatus bij.
    - Scheids     : client. Stuurt beslissingen naar de TV.
@@ -2233,16 +2233,56 @@ function buildSpiralBoard() {
     div.style.gridRow = coord.r + 1;
     div.style.gridColumn = coord.c + 1;
     div.innerHTML = `
-      <span class="tile-num">${tile.num}</span>
       ${tile.num < 63 ? `<span class="tile-dir">${coord.dir}</span>` : ''}
-      <div class="tile-icon">${tile.icon}</div>
+      <div class="tile-head">
+        <span class="tile-num">${tile.num}</span>
+        <span class="tile-icon">${tile.icon}</span>
+      </div>
       <div class="tile-name">${esc(tile.short)}</div>
       <div class="tile-tokens" id="tokens-tile-${tile.num}"></div>
     `;
     grid.appendChild(div);
   });
   renderTokens();
+  requestAnimationFrame(drawPitch);
 }
+
+// Volledig voetbalveld (echte verhoudingen 105 x 68 m) als achtergrond van het bord
+function drawPitch() {
+  const svg = $('pitch-svg');
+  if (!svg) return;
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const pad = 22;
+  const s = Math.min((W - 2 * pad) / 105, (H - 2 * pad) / 68);
+  const ox = (W - 105 * s) / 2, oy = (H - 68 * s) / 2;
+  const X = m => (ox + m * s).toFixed(1);
+  const Y = m => (oy + m * s).toFixed(1);
+  const R = m => (m * s).toFixed(1);
+  const rect = (x1, y1, x2, y2) => `<rect x="${X(Math.min(x1, x2))}" y="${Y(y1)}" width="${R(Math.abs(x2 - x1))}" height="${R(y2 - y1)}"/>`;
+  const dot = (x, y) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${Math.max(3, s * 0.3).toFixed(1)}" class="pitch-dot"/>`;
+  const parts = [
+    rect(0, 0, 105, 68),
+    `<line x1="${X(52.5)}" y1="${Y(0)}" x2="${X(52.5)}" y2="${Y(68)}"/>`,
+    `<circle cx="${X(52.5)}" cy="${Y(34)}" r="${R(9.15)}"/>`,
+    dot(52.5, 34),
+    `<path d="M${X(1)} ${Y(0)} A${R(1)} ${R(1)} 0 0 1 ${X(0)} ${Y(1)}"/>`,
+    `<path d="M${X(104)} ${Y(0)} A${R(1)} ${R(1)} 0 0 0 ${X(105)} ${Y(1)}"/>`,
+    `<path d="M${X(0)} ${Y(67)} A${R(1)} ${R(1)} 0 0 1 ${X(1)} ${Y(68)}"/>`,
+    `<path d="M${X(105)} ${Y(67)} A${R(1)} ${R(1)} 0 0 0 ${X(104)} ${Y(68)}"/>`
+  ];
+  [false, true].forEach(right => {
+    const f = x => (right ? 105 - x : x);
+    parts.push(rect(f(0), 13.84, f(16.5), 54.16));             // strafschopgebied
+    parts.push(rect(f(0), 24.84, f(5.5), 43.16));              // doelgebied
+    parts.push(rect(f(0), 30.34, f(-2), 37.66));               // doel
+    parts.push(dot(f(11), 34));                                // strafschopstip
+    parts.push(`<path d="M${X(f(16.5))} ${Y(26.69)} A${R(9.15)} ${R(9.15)} 0 0 ${right ? 0 : 1} ${X(f(16.5))} ${Y(41.31)}"/>`); // boog
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<g fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3">${parts.join('')}</g>`;
+}
+window.addEventListener('resize', () => { if (myRole === 'tv') drawPitch(); });
 
 function renderTokens() {
   const activePlayerId = (!freePlayMode && gameStarted && turnOrder.length > 0) ? turnOrder[currentTurnIndex] : '';

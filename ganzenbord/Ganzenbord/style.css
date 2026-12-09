@@ -1,4 +1,4 @@
-/* Ganzenbord Boekarest — style.css (v8) */
+/* Ganzenbord Boekarest — style.css (v9) */
 :root {
   --bg: #070d09;
   --gold: #f59e0b;
@@ -1058,3 +1058,111 @@ html, body {
 #ref-special-card { max-height: 88dvh; overflow-y: auto; }
 .tv-sidebar .leaderboard-list { flex: 0 1 auto; min-height: 60px; }
 .tv-sidebar .sidebar-rules-box { flex: 1 1 auto; min-height: 90px; }
+
+/* =====================================================
+   v9 TOEVOEGINGEN: duidelijker bord + volledig voetbalveld
+   (staat onderaan, zodat deze regels de oudere overschrijven)
+   ===================================================== */
+
+/* Grasveld met maaistroken */
+.pitch-container {
+  background:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.35) 100%),
+    repeating-linear-gradient(90deg, #1f7a2b 0px, #1f7a2b 64px, #1a6e26 64px, #1a6e26 128px);
+}
+/* Alle lijnen van het veld (getekend door drawPitch in app.js) */
+.pitch-svg {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: calc(100% - 269px);
+  height: calc(100% - 28px);
+  pointer-events: none;
+}
+.pitch-svg .pitch-dot { fill: rgba(255,255,255,0.6); stroke: none; }
+
+/* Bord: meer ruimte tussen de vakjes voor de baan en de pijlen */
+#board-grid {
+  --gap: 16px;
+  gap: var(--gap);
+  z-index: 1; /* nodig zodat de gele baan tussen het veld en de vakjes komt */
+  grid-template-columns: repeat(9, minmax(0, 1fr)); /* kolommen blijven even breed, ook met grote nummers */
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+}
+.tile { min-width: 0; min-height: 0; }
+
+/* Vakjes: bijna dicht, zodat de baan er niet doorheen schemert */
+.tile {
+  padding: 6px 4px 3px 4px;
+  justify-content: flex-start;
+  background: rgba(6, 22, 13, 0.9);
+}
+.tile.cat-roemenie    { background: linear-gradient(145deg, rgba(234,179,8,0.28), rgba(30,58,138,0.35)), rgba(6,22,13,0.92); }
+.tile.cat-wk          { background: linear-gradient(145deg, rgba(2,132,199,0.3), rgba(15,23,42,0.6)), rgba(6,22,13,0.92); }
+.tile.cat-video_audio { background: linear-gradient(145deg, rgba(147,51,234,0.3), rgba(15,23,42,0.6)), rgba(6,22,13,0.92); }
+.tile.cat-foto        { background: linear-gradient(145deg, rgba(219,39,119,0.3), rgba(15,23,42,0.6)), rgba(6,22,13,0.92); }
+.tile.cat-algemeen    { background: linear-gradient(145deg, rgba(22,163,74,0.3), rgba(15,23,42,0.6)), rgba(6,22,13,0.92); }
+.tile.cat-paspoort    { background: linear-gradient(145deg, rgba(234,88,12,0.3), rgba(15,23,42,0.6)), rgba(6,22,13,0.92); }
+.tile.cat-waarde      { background: linear-gradient(145deg, rgba(13,148,136,0.3), rgba(15,23,42,0.6)), rgba(6,22,13,0.92); }
+.tile.special { background: linear-gradient(135deg, rgba(245,158,11,0.42), rgba(120,53,15,0.65)), rgba(40,20,5,0.95); }
+.tile.start   { background: linear-gradient(135deg, rgba(37,99,235,0.5), rgba(15,23,42,0.8)), rgba(10,20,45,0.95); }
+.tile.finish  { background: radial-gradient(circle, rgba(34,197,94,0.75) 0%, rgba(5,46,22,0.95) 100%), #052e16; }
+
+/* Groot nummer + groot plaatje naast elkaar */
+.tile-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0 3px;
+  z-index: 2;
+}
+.tile .tile-num {
+  position: static;
+  font-size: clamp(1.4rem, 4.2vh, 2.6rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+.tile .tile-icon {
+  font-size: clamp(1.3rem, 3.9vh, 2.4rem);
+  line-height: 1;
+}
+.tile .tile-name { margin-top: 3px; font-size: 0.6rem; }
+.tile-tokens { height: 46%; }
+
+/* De gele baan: van het midden van elk vakje naar het midden van het volgende */
+.tile.dir-right::before,
+.tile.dir-left::before,
+.tile.dir-down::before,
+.tile.dir-up::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: rgba(253, 224, 71, 0.85);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.35);
+  border-radius: 9px;
+}
+.tile.dir-right::before { left: 50%; top: 50%; width: calc(100% + var(--gap)); height: 18px; transform: translateY(-50%); }
+.tile.dir-left::before  { right: 50%; top: 50%; width: calc(100% + var(--gap)); height: 18px; transform: translateY(-50%); }
+.tile.dir-down::before  { left: 50%; top: 50%; height: calc(100% + var(--gap)); width: 18px; transform: translateX(-50%); }
+.tile.dir-up::before    { left: 50%; bottom: 50%; height: calc(100% + var(--gap)); width: 18px; transform: translateX(-50%); }
+
+/* Grote pijlen precies in het midden van de ruimte tussen twee vakjes */
+.tile-dir {
+  width: 30px;
+  height: 30px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #111827;
+  background: #fde047;
+  border: 2px solid #111827;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  z-index: 30;
+}
+.tile.dir-right .tile-dir { right: calc(-15px - var(--gap) / 2); top: 50%; transform: translateY(-50%); }
+.tile.dir-left .tile-dir  { left: calc(-15px - var(--gap) / 2);  top: 50%; transform: translateY(-50%); }
+.tile.dir-down .tile-dir  { bottom: calc(-15px - var(--gap) / 2); left: 50%; transform: translateX(-50%); }
+.tile.dir-up .tile-dir    { top: calc(-15px - var(--gap) / 2);    left: 50%; transform: translateX(-50%); }
